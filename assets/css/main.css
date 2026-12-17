@@ -186,7 +186,7 @@ body::after {
 /* ---------- Hero ---------- */
 .hero .folio { top: 5.6rem; }
 .hero { min-height: max(100svh, 700px); display: flex; align-items: center; padding: 6.5rem 0 4rem; overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1rem, 3vw, 3rem); align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr); gap: clamp(1rem, 3vw, 3rem); align-items: center; }
 .hero h1 { font-size: clamp(2.5rem, 1.1rem + 3vw, 4rem); line-height: 1.03; }
 .hero h1 .line { display: block; }
 .hero h1 em { color: var(--sanguine); }
@@ -195,9 +195,10 @@ body::after {
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; }
 .hero-sign { margin-top: 2.6rem; font-size: 1.3rem; }
 .hero-figure { margin: 0; position: relative; }
-.hero-figure svg { width: 108%; max-width: none; height: auto; overflow: visible; margin-left: -2%; }
+.hero-figure svg { width: 110%; max-width: none; height: auto; overflow: visible; margin-left: -3%; }
 .hero-figure figcaption { text-align: center; font-family: var(--font-display); font-style: italic; color: var(--ink-2); margin-top: .4rem; }
 @media (max-width: 900px) {
+  .hero .folio { display: none; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-figure { order: -1; margin-top: -.5rem; }
   .hero-figure svg { width: 100%; margin: 0; }
@@ -223,13 +224,16 @@ body::after {
 .drawing g.rough { filter: url(#rough); }
 .hero-figure .note { font-size: 15px; }
 .hero-figure .note.small { font-size: 13.5px; }
-@media (prefers-reduced-motion: no-preference) {
-  .motion .hero-figure .flow { stroke-dasharray: 18 10; animation: flow 6s linear infinite; }
-  .motion .hero-figure .vortex-g { animation: swirl 38s linear infinite; }
-  .motion .hero-figure .vortex-g:nth-child(even) { animation-direction: reverse; animation-duration: 46s; }
-}
-@keyframes flow { to { stroke-dashoffset: -112; } }
-@keyframes swirl { to { transform: rotate(360deg); } }
+/* machine-tending scene */
+.drawing .frame-fill { fill: var(--vellum); }
+.drawing .bay-bg { opacity: .55; }
+.drawing .chip { stroke-width: 1.5; }
+.hero-figure figcaption { display: flex; justify-content: center; align-items: baseline; gap: 1.2rem; flex-wrap: wrap; min-height: 2.2em; }
+.hero-figure .step em { color: var(--sanguine); margin-right: .35em; }
+.anim-toggle { font: inherit; font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .1em; color: var(--ink-2); background: none; border: 0; border-bottom: 1px solid rgba(158,63,34,.6); padding: 0 .1em; cursor: pointer; }
+.anim-toggle:hover { color: var(--sanguine); }
+.anim-toggle:not(.is-ready) { visibility: hidden; }
+.hero-figure .step { white-space: nowrap; }
 
 /* ---------- Depth rule ---------- */
 .depth-gauge {
