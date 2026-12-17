@@ -6,7 +6,7 @@
   <title>RL for fusion ignition | Jake Sim</title>
   <meta name="description" content="A two-stage decision tree pipeline that predicts fusion ignition and power output from 15 plasma parameters. A study by Jake Simeroth.">
   <link rel="canonical" href="https://jakesim.com/project-ignition.html">
-  <meta name="theme-color" content="#f1e5c8">
+  <meta name="theme-color" content="#fbfbf9">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -43,7 +43,6 @@
     <pattern id="hatch-light" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="6.5" stroke="#2e2116" stroke-width=".5" opacity=".45"/></pattern>
     <pattern id="hatch-cross" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2e2116" stroke-width=".5" opacity=".55"/></pattern>
     <filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
-    <radialGradient id="seal-grad" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#d0533a"/><stop offset=".55" stop-color="#9c2a1b"/><stop offset="1" stop-color="#5e130b"/></radialGradient>
   </defs>
 </svg>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,30 +52,27 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html#work"><span>i.</span>Work</a></li>
-        <li><a href="index.html#method"><span>ii.</span>Method</a></li>
-        <li><a href="index.html#about"><span>iii.</span>About</a></li>
-        <li><a href="index.html#archive"><span>iv.</span>Archive</a></li>
-        <li><a href="index.html#contact"><span>v.</span>Contact</a></li>
+        <li><a href="index.html#about"><span>ii.</span>About</a></li>
+        <li><a href="index.html#archive"><span>iii.</span>Archive</a></li>
+        <li><a href="index.html#contact"><span>iv.</span>Contact</a></li>
       </ul>
     </div>
   </header>
   <main id="main">
-    <section class="paper page-hero">
-      <span class="folio" aria-hidden="true">archive</span>
+    <section class="page-hero">
       <div class="wrap">
-        <a class="back" href="index.html#archive">&larr; Back to the notebooks</a>
+        <a class="back" href="index.html#archive">&larr; Back to the portfolio</a>
         <div class="page-hero-grid">
           <div>
             <p class="label">Archive study</p>
             <h1>RL for fusion ignition</h1>
             <p class="lead">Predicting plasma ignition and power output with machine learning.</p>
           </div>
-          <svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="48" rx="52" ry="22"/><ellipse cx="60" cy="46" rx="24" ry="9"/><ellipse class="b" cx="60" cy="47" rx="38" ry="15"/><path class="f" d="M8 48 C8 30 112 30 112 48"/><path d="M96 20 C108 20 110 32 104 40 C100 46 92 44 92 36 C92 28 92 20 96 20 Z"/></svg>
+          <div class="thumb"><svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="48" rx="52" ry="22"/><ellipse cx="60" cy="46" rx="24" ry="9"/><ellipse class="b" cx="60" cy="47" rx="38" ry="15"/><path class="f" d="M8 48 C8 30 112 30 112 48"/><path d="M96 20 C108 20 110 32 104 40 C100 46 92 44 92 36 C92 28 92 20 96 20 Z"/></svg></div>
         </div>
       </div>
     </section>
-    <div class="rule" aria-hidden="true"><svg viewBox="0 0 46 14"><path d="M2 7 Q12 0 23 7 T44 7"/></svg></div>
-    <section class="paper">
+    <section class="section">
       <div class="wrap">
         <article class="codex" data-reveal>
           <h2>Overview</h2>
@@ -94,39 +90,17 @@
         </article>
       </div>
     </section>
-    <section class="leather section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="binding">
-          <div class="contact-grid">
-            <div data-reveal>
-              <p class="label">Correspondence</p>
-              <h2 id="contact-title">Let&rsquo;s build something that <em>survives the real world.</em></h2>
-              <p>Open to collaborations in robotics, subsea systems, CNC automation, and anything that has to work outside the simulation.</p>
-              <a class="email" href="mailto:JakeSimeroth@gmail.com">JakeSimeroth@gmail.com</a>
-              <div class="socials">
-                <a class="btn btn-gold" href="https://www.linkedin.com/in/jake-simeroth/" target="_blank" rel="noopener">LinkedIn</a>
-                <a class="btn btn-gold" href="https://github.com/JakeSimeroth" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </div>
-            <div class="slip-wrap" data-reveal>
-              <aside class="slip" aria-label="Shop rules">
-                <h3>Rules of the shop</h3>
-                <ol>
-                  <li>Sketch it before you CAD it.</li>
-                  <li>Simulate it before you cut it.</li>
-                  <li>Measure twice, cut once, deburr always.</li>
-                  <li>Every robot gets an e-stop. No exceptions.</li>
-                  <li>If it works on the first try, <s>celebrate</s> check that it&rsquo;s plugged in.</li>
-                </ol>
-              </aside>
-              <svg class="seal" viewBox="0 0 96 96" aria-hidden="true"><path d="M91.6 48.0 L88.9 53.4 L88.1 58.8 L87.1 64.2 L83.7 68.6 L81.5 73.7 L74.6 74.6 L72.2 79.6 L69.2 84.6 L64.8 88.4 L58.9 88.7 L53.0 85.7 L48.0 87.8 L43.0 86.4 L37.6 86.9 L32.5 85.3 L29.3 80.4 L24.5 78.6 L18.4 77.6 L14.5 73.7 L12.2 68.7 L12.7 62.6 L7.9 58.8 L10.2 53.0 L7.4 48.0 L10.3 43.0 L11.9 38.3 L6.5 30.8 L14.7 28.8 L17.4 24.6 L17.9 17.9 L22.5 14.7 L28.5 14.3 L31.8 8.8 L37.6 9.2 L42.7 7.4 L48.0 6.5 L53.5 6.1 L58.6 8.4 L64.2 8.8 L69.0 11.6 L71.7 17.1 L75.8 20.2 L78.4 24.7 L81.0 28.9 L85.6 32.4 L85.6 37.9 L88.2 42.7Z" fill="url(#seal-grad)"/><circle cx="48" cy="48" r="29" fill="none" stroke="#5e130b" stroke-width="1.6" opacity=".7"/><circle cx="48" cy="48" r="25" fill="none" stroke="#e78a6c" stroke-width=".8" opacity=".35"/><text x="48" y="58" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="28" fill="#5e130b" stroke="#e78a6c" stroke-width=".5" stroke-opacity=".5">JS</text></svg>
-            </div>
-          </div>
-        <div class="colophon">
-          <span>Drawn and written by Jake Simeroth &middot; Seattle &middot; <span data-roman-year>MMXXVI</span></span>
-          <span class="mirror" aria-hidden="true" title="Hover to read">finis</span>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap" data-reveal>
+        <p class="label">Contact</p>
+        <h2 id="contact-title">Let&rsquo;s build something that <em>survives the real world.</em></h2>
+        <p>Open to collaborations in robotics, subsea systems, CNC automation, and anything that has to work outside the simulation.</p>
+        <a class="email" href="mailto:JakeSimeroth@gmail.com">JakeSimeroth@gmail.com</a>
+        <div class="socials">
+          <a class="btn btn-line" href="https://www.linkedin.com/in/jake-simeroth/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-line" href="https://github.com/JakeSimeroth" target="_blank" rel="noopener">GitHub</a>
         </div>
-        </div>
+        <p class="colophon">Jake Simeroth &middot; Seattle &middot; <span data-roman-year>MMXXVI</span></p>
       </div>
     </section>
   </main>

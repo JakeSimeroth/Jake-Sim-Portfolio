@@ -6,7 +6,7 @@ Personal portfolio of Jake Simeroth. Static site, no build step: push to `main` 
 - Hand-written HTML, CSS and vanilla JavaScript
 - [GSAP](https://gsap.com) + ScrollTrigger for scroll-driven motion, [Lenis](https://lenis.darkroom.engineering) for smooth scrolling (vendored in `assets/vendor/`)
 - Self-hosted fonts (IM Fell English, EB Garamond) in `assets/fonts/`
-- Look: a working notebook in the manner of Leonardo's codices (vellum, iron-gall ink, red chalk, toned paper, a leather binding)
+- Look: minimal black, gray and white page in Renaissance type; the drawings keep Leonardo's parchment, iron-gall ink and red chalk
 - All drawings are inline SVG, no image files needed
 - Respects `prefers-reduced-motion`; works with JavaScript off
 
@@ -17,10 +17,10 @@ project-airfoil.html     archive study
 project-ignition.html    archive study
 404.html                 not-found page
 assets/css/main.css      all styles (design tokens at the top)
-assets/js/main.js        motion, nav, ink-drawing reveals, depth gauge
+assets/js/main.js        motion, nav, ink-drawing reveals, the machine-tending animation
 assets/icons/            gear favicon set
 assets/img/og-image.jpg  social share preview
 ```
 
-## Easter egg
-The mirror writing (Leonardo wrote backwards) turns the right way round on hover or tap.
+## Hero animation
+A six-axis arm tends the X1: open door, inspect and clean, load, check the clamped stock, close, cut, open, unload, inspect and clean, close. Joint angles come from a planar inverse-kinematics solve in `makeTending()`.

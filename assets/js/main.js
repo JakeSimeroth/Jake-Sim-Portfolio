@@ -49,17 +49,9 @@
     Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  /* ---------- Nav state and depth rule ---------- */
-  var gauge = $('.depth-gauge'), needle = $('.depth-gauge .needle'), readout = $('.depth-gauge .readout');
+  /* ---------- Nav state ---------- */
   function render(y) {
     if (nav) nav.classList.toggle('is-scrolled', y > 24);
-    if (gauge) {
-      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      var p = Math.min(1, Math.max(0, y / max));
-      gauge.classList.toggle('is-visible', y > window.innerHeight * 0.5);
-      needle.style.transform = 'translateY(' + (p * gauge.clientHeight).toFixed(1) + 'px)';
-      readout.textContent = 'depth ' + Math.round(p * 6000).toLocaleString('en-US') + ' m';
-    }
   }
   render(window.scrollY);
 
@@ -77,11 +69,6 @@
     }, { passive: true });
   }
   window.addEventListener('resize', function () { render(window.scrollY); });
-
-  /* Mirror writing: tap to read it on touch screens */
-  $$('.mirror').forEach(function (el) {
-    el.addEventListener('click', function () { el.style.transform = el.style.transform ? '' : 'none'; });
-  });
 
   if (!canAnimate) return;
 
@@ -109,7 +96,7 @@
   if (tending) tending.reset();
   var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.from('.hero h1 .line', { y: '0.35em', duration: 1, stagger: 0.12 })
-    .from(['.hero .lead', '.hero-actions', '.hero-sign'], { y: 14, duration: 0.9, stagger: 0.1 }, 0.15);
+    .from(['.hero .lead', '.hero-actions'], { y: 14, duration: 0.9, stagger: 0.1 }, 0.15);
   if (art) {
     var arm = $('#arm', art);
     gsap.set($$('.hatch, .dot, text', art), { opacity: 0 });
@@ -131,7 +118,6 @@
         var go = function () { tending.start(); };
         if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
       }, 2.1);
-    gsap.to(art, { y: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   /* ---------- Generic reveals ---------- */
@@ -158,21 +144,6 @@
       }
     } });
   });
-
-  /* ---------- Method icons draw in ---------- */
-  var iconStrokes = $$('.method .icon path, .method .icon circle').map(prep).filter(Boolean);
-  if (iconStrokes.length) {
-    gsap.to(iconStrokes, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.05,
-      scrollTrigger: { trigger: '.method', start: 'top 72%', once: true },
-      onComplete: function () { iconStrokes.forEach(function (el) { el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; }); } });
-  }
-
-  /* ---------- Gentle parallax on plates ---------- */
-  if (window.matchMedia('(min-width: 900px)').matches) {
-    $$('.plate-frame').forEach(function (el) {
-      gsap.fromTo(el, { y: 26 }, { y: -26, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-  }
 
   window.addEventListener('load', function () { ST.refresh(); });
 

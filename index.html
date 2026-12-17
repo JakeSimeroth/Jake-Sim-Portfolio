@@ -6,7 +6,7 @@
   <title>Jake Sim | Engineering Portfolio</title>
   <meta name="description" content="Jake Simeroth is a Seattle mechanical engineer who designs, simulates and builds robots for the deep ocean, the machine shop and the apartment garden.">
   <link rel="canonical" href="https://jakesim.com/">
-  <meta name="theme-color" content="#f1e5c8">
+  <meta name="theme-color" content="#fbfbf9">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -76,7 +76,6 @@
     <pattern id="hatch-light" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="6.5" stroke="#2e2116" stroke-width=".5" opacity=".45"/></pattern>
     <pattern id="hatch-cross" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2e2116" stroke-width=".5" opacity=".55"/></pattern>
     <filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
-    <radialGradient id="seal-grad" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#d0533a"/><stop offset=".55" stop-color="#9c2a1b"/><stop offset="1" stop-color="#5e130b"/></radialGradient>
   </defs>
 </svg>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,17 +85,15 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="#work"><span>i.</span>Work</a></li>
-        <li><a href="#method"><span>ii.</span>Method</a></li>
-        <li><a href="#about"><span>iii.</span>About</a></li>
-        <li><a href="#archive"><span>iv.</span>Archive</a></li>
-        <li><a href="#contact"><span>v.</span>Contact</a></li>
+        <li><a href="#about"><span>ii.</span>About</a></li>
+        <li><a href="#archive"><span>iii.</span>Archive</a></li>
+        <li><a href="#contact"><span>iv.</span>Contact</a></li>
       </ul>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero paper" aria-labelledby="hero-title">
-      <span class="folio" aria-hidden="true">fol. 1r</span>
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="label">Jake Simeroth &middot; mechanical engineer &middot; Seattle</p>
@@ -110,10 +107,9 @@
             <a class="btn btn-ink" href="#work">See the work <span class="arrow" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-quiet" href="#contact">Write to me</a>
           </div>
-          <p class="hero-sign" aria-hidden="true"><span class="mirror" title="Hover to read">Jake Simeroth</span></p>
         </div>
         <figure class="hero-figure">
-          <svg class="drawing hero-art" viewBox="0 0 640 480" role="img" aria-label="Animated pen and red chalk drawing of a six-axis robot arm tending a desktop CNC mill. The arm lifts the machine's door, inspects the work area with its wrist camera and blows it clean, loads an aluminum block into the vise, closes the door while the spindle cuts, then opens it again, takes out the finished part, sets it on a tray, and inspects and cleans the work area again. After clamping the block it checks that the stock is secure.">
+          <div class="plate-frame"><svg class="drawing hero-art" viewBox="0 0 640 480" role="img" aria-label="Animated pen and red chalk drawing of a six-axis robot arm tending a desktop CNC mill. The arm lifts the machine's door, inspects the work area with its wrist camera and blows it clean, loads an aluminum block into the vise, closes the door while the spindle cuts, then opens it again, takes out the finished part, sets it on a tray, and inspects and cleans the work area again. After clamping the block it checks that the stock is secure.">
 <g class="construction">
 <path class="chalk ghost" stroke-dasharray="3 7" d="M200.1 28.5 A360 360 0 0 1 502.1 459.8"/>
 <path class="chalk ghost" d="M150 30 V450 M20 385 H330"/>
@@ -227,7 +223,6 @@
 <g id="ok-mark" style="opacity:0" aria-hidden="true"><path class="chalk" d="M506 296 l5 6 l12 -15"/><text class="note small chalk-text" x="528.0" y="300.0" text-anchor="start">secure</text></g>
 <g class="annot">
 <text class="note chalk-text" x="22" y="34">fig. 1</text>
-<text class="mirror-text" aria-hidden="true" transform="translate(626 34) scale(-1 1)">il braccio che serve la macchina</text>
 <text class="note chalk-text small" x="236.0" y="26.0" text-anchor="start">reach ≈ 610 mm</text>
 <path class="sk-thin" d="M128.0 418.0 L70.0 360.0 H26.0"/><circle class="dot" cx="128.0" cy="418.0" r="1.6"/>
 <text class="note" x="24.0" y="354.0" text-anchor="start">six-axis arm</text>
@@ -238,22 +233,19 @@
 <text class="note small chalk-text" x="578.0" y="436.0" text-anchor="middle">e-stop</text>
 </g>
 
-          </svg>
+          </svg></div>
           <figcaption>
-            <span class="step" aria-hidden="true"><em>fig. 1</em> The arm tending the X1, pen and red chalk.</span>
+            <span class="step" aria-hidden="true"><em>fig. 1</em> A six-axis arm tending the X1.</span>
             <button class="anim-toggle" type="button" aria-pressed="false">Pause</button>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <div class="rule" aria-hidden="true"><svg viewBox="0 0 46 14"><path d="M2 7 Q12 0 23 7 T44 7"/></svg></div>
-
-    <section class="paper section" id="work" aria-labelledby="work-title">
-      <span class="folio" aria-hidden="true">fol. 2r</span>
+    <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="label">The notebooks</p>
+          <p class="label">Work</p>
           <h2 id="work-title">Current work, <em>from sketch to steel</em></h2>
           <p>Four threads, one method: design it, simulate it, then make it survive contact with reality.</p>
         </header>
@@ -291,10 +283,10 @@
 <text class="note chalk-text" x="70.0" y="290.0" text-anchor="start">rated 6,000 m  ≈ 60 MPa</text>
 </g></svg></div>
               <figcaption><span class="plate-num">Tav. I</span><span>Pressure housing, in section</span></figcaption>
-              <span class="marginalia" aria-hidden="true"><span class="mirror">ogni macchina comincia con un disegno</span></span>
+              
             </figure>
             <div class="plate-body" data-reveal>
-              <div class="plate-meta"><p class="label">Folio I</p><span class="status">the day job</span></div>
+              <div class="plate-meta"><p class="label">Folio I</p><span class="status">Day job</span></div>
               <h3>Robotics for the deep ocean</h3>
               <p>Most of my professional work lives on the sea floor. I design electro-mechanical systems rated to 6,000 meters, where seawater pushes back at roughly 60 MPa (about 8,700 psi). That means titanium pressure housings, oil-filled pressure compensators, cathodic protection against corrosion, sealed electronics packaging, and actuators that keep working after months in the dark.</p>
               <dl class="specs">
@@ -338,7 +330,7 @@
               
             </figure>
             <div class="plate-body" data-reveal>
-              <div class="plate-meta"><p class="label">Folio II</p><span class="status">shop in progress</span></div>
+              <div class="plate-meta"><p class="label">Folio II</p><span class="status">Shop in progress</span></div>
               <h3>CNC toolpaths and machining</h3>
               <p>I'm building a home machine shop around a ToolDance X1 desktop CNC mill, housed in a removable acoustic, vibration-isolating, weatherproof enclosure on my apartment balcony. Parts start in Fusion 360, where I plan adaptive and trochoidal toolpaths and dial in feeds and speeds for aluminum, plastics, wood and the occasional titanium or steel part, then post G-code to the machine.</p><p>The constraint I design around: a renter with neighbors on every side. No drilling, nothing permanent, and quiet enough for daytime cutting.</p>
               <dl class="specs">
@@ -436,7 +428,7 @@
               
             </figure>
             <div class="plate-body" data-reveal>
-              <div class="plate-meta"><p class="label">Folio III</p><span class="status">building</span></div>
+              <div class="plate-meta"><p class="label">Folio III</p><span class="status">Building</span></div>
               <h3>A robot arm that runs the CNC</h3>
               <p>The goal is to queue up jobs and let the shop run itself. A six-axis arm on a Jetson Orin Nano, mounted inside the machine enclosure, picks a roughly 5 lb aluminum block, places it in the vise about 2 ft from its base, clamps it, and pulls the finished part when the job ends.</p><p>A copy of each Fusion 360 job is analyzed on my PC or in the cloud to decide which stock to grab, how to fixture it, and when the part is done. Afterwards the arm runs the next job in the queue or goes to sleep. Its structural parts and gearboxes get machined on the X1 itself, so the shop builds its own robot.</p>
               <dl class="specs">
@@ -553,10 +545,10 @@
 <text class="note chalk-text" x="16.0" y="40.0" text-anchor="start">drip line + solenoid valves</text>
 </g></svg></div>
               <figcaption><span class="plate-num">Tav. IV</span><span>Balcony beds, drip line and rover</span></figcaption>
-              <span class="marginalia" aria-hidden="true"><span class="mirror">la terra, l’acqua e la macchina</span></span>
+              
             </figure>
             <div class="plate-body" data-reveal>
-              <div class="plate-meta"><p class="label">Folio IV</p><span class="status">prototyping</span></div>
+              <div class="plate-meta"><p class="label">Folio IV</p><span class="status">Prototyping</span></div>
               <h3>Automating apartment-scale gardens</h3>
               <p>Growing food on a balcony is a controls problem in disguise. <strong>Bedew</strong> is my automated nursery: a Raspberry Pi controller manages temperature, humidity and light over MQTT while a mobile robot waters, monitors and moves plants.</p><p>Its sibling is a tank-tread gardener rover on a Jetson Orin Nano that finds plants with YOLO-based vision, reads soil moisture probes, and runs a 12 V pump and solenoid valves for precision watering.</p>
               <dl class="specs">
@@ -572,56 +564,18 @@
       </div>
     </section>
 
-    <section class="tinta" id="method" aria-labelledby="method-title">
-      <div class="section">
-        <span class="folio" aria-hidden="true">fol. 3v</span>
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="label">Il metodo</p>
-            <h2 id="method-title">Design, simulate, <em>integrate</em>. Repeat.</h2>
-            <p>Simulation is only worth something when it predicts what the hardware does. Every project goes around this loop until the two agree.</p>
-          </header>
-          <div class="method">
-            <div class="station" data-reveal>
-              <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><circle class="i" cx="48" cy="14" r="4"/><path class="w" d="M45 21 L27 72"/><path class="i" d="M46 18 L24 80 M50 18 L70 76 M33 52 H62 M70 76 l2 7"/><path class="r" d="M12 82 Q48 98 86 70" stroke-dasharray="3 4"/></svg>
-              <span class="num">primo</span>
-              <h3>Design</h3>
-              <p>Hand sketches first, then SolidWorks or Fusion 360 with real tolerances. GD&amp;T from day one, because the drawing is the contract with the machinist.</p>
-              <p class="tools">Sketching, SolidWorks, Fusion 360, GD&amp;T</p>
-            </div>
-            <div class="station" data-reveal>
-              <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><path class="w" d="M12 31 H33 M12 31 V78"/><path class="i" d="M10 80 V30 H34 V56 H86 V80 Z M10 56 L34 30 M10 80 L34 56 L58 80 L86 56 M34 56 V80 M58 56 V80 M10 56 H34 M34 80 L58 56"/><circle class="r" cx="34" cy="56" r="7"/><circle class="r" cx="34" cy="56" r="14" stroke-dasharray="2 4"/></svg>
-              <span class="num">secondo</span>
-              <h3>Simulate</h3>
-              <p>FEA for stress, buckling and fatigue, thermal models for electronics, kinematics for robots, and Python where no off-the-shelf tool exists, reinforcement learning included.</p>
-              <p class="tools">ANSYS, thermal, kinematics, Python</p>
-            </div>
-            <div class="station" data-reveal>
-              <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><path class="w" d="M10 27 H88"/><path class="i" d="M8 26 H88 V36 H8 Z M8 36 V72 L18 62 V36 M56 22 H68 V40 H56 Z M60 40 V66 L68 58 V40"/><path class="i" d="M24 30 V33 M30 30 V33 M36 30 V33 M42 30 V33 M48 30 V33 M74 30 V33 M80 30 V33"/><path class="r" d="M19 46 H59 V58 H19 Z"/><path class="r" d="M24 66 L54 66 M24 66 l4 -3 M24 66 l4 3 M54 66 l-4 -3 M54 66 l-4 3"/></svg>
-              <span class="num">terzo</span>
-              <h3>Integrate</h3>
-              <p>CNC machining, DMLS and SLS printing, wiring and assembly, then testing where it matters: at pressure, in the shop, or out on the balcony.</p>
-              <p class="tools">CNC, DMLS and SLS, electronics, test</p>
-            </div>
-          </div>
-          <p class="loop" data-reveal><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M114 8 C 86 30, 34 30, 8 10 M8 10 l10 0 M8 10 l3 9"/></svg> Whatever breaks goes back to the drawing board.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="paper section" id="about" aria-labelledby="about-title">
-      <span class="folio" aria-hidden="true">fol. 4r</span>
+    <section class="section alt" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <div class="about-copy" data-reveal>
           <p class="label">About</p>
           <h2 id="about-title" class="visually-hidden">About Jake</h2>
-          <p class="dropcap">Based in Seattle, I hold a BS and an MS in Mechanical Engineering from the University of Washington. Since 2021 I&rsquo;ve designed subsea electro-mechanical hardware for 6,000 meter service, from titanium pressure vessels and electronics packaging to MIL-STD-810G qualification.</p>
+          <p>Based in Seattle, I hold a BS and an MS in Mechanical Engineering from the University of Washington. Since 2021 I&rsquo;ve designed subsea electro-mechanical hardware for 6,000 meter service, from titanium pressure vessels and electronics packaging to MIL-STD-810G qualification.</p>
           <p>I also run an additive manufacturing shop, turning out DMLS metal and SLS polymer parts for hardware that has to survive the ocean.</p>
           <p>Outside work I build robots for my own shop and garden, because the best way to understand a mechanism is to make one, watch it fail, and fix it.</p>
         </div>
         <div data-reveal>
           <table class="inventory">
-            <caption><h2>Inventory</h2><span>Tools of the trade, as a notebook would list them.</span></caption>
+            <caption><h2>Tools of the trade</h2></caption>
             <thead><tr><th scope="col">No.</th><th scope="col">Tool</th><th scope="col">Used for</th></tr></thead>
             <tbody>
               <tr><td>i</td><td>SolidWorks, Fusion 360</td><td>CAD, drawings, GD&amp;T</td></tr>
@@ -638,9 +592,7 @@
       </div>
     </section>
 
-    <section class="tinta" id="archive" aria-labelledby="archive-title">
-      <div class="section">
-        <span class="folio" aria-hidden="true">fol. 5v</span>
+    <section class="section" id="archive" aria-labelledby="archive-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
             <p class="label">Archive</p>
@@ -649,7 +601,7 @@
           </header>
           <div class="archive-grid">
             <a class="study" href="project-airfoil.html" data-reveal>
-              <svg viewBox="0 0 120 90" aria-hidden="true"><path class="f" d="M4 30 Q60 18 116 34 M4 62 Q60 72 116 58"/><path d="M14 48 C22 30 60 26 108 46 C70 54 30 58 14 48 Z"/><path class="f" d="M14 48 H108"/><path class="b" d="M58 40 V12 M54 17 L58 12 L62 17"/></svg>
+              <div class="thumb"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="f" d="M4 30 Q60 18 116 34 M4 62 Q60 72 116 58"/><path d="M14 48 C22 30 60 26 108 46 C70 54 30 58 14 48 Z"/><path class="f" d="M14 48 H108"/><path class="b" d="M58 40 V12 M54 17 L58 12 L62 17"/></svg></div>
               <div>
                 <h3>RL airfoil geometry design</h3>
                 <p>A Q-learning agent coupled to XFOIL reshapes a NACA 0012 profile to raise its lift-to-drag ratio.</p>
@@ -658,7 +610,7 @@
               </div>
             </a>
             <a class="study" href="project-ignition.html" data-reveal>
-              <svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="48" rx="52" ry="22"/><ellipse cx="60" cy="46" rx="24" ry="9"/><ellipse class="b" cx="60" cy="47" rx="38" ry="15"/><path class="f" d="M8 48 C8 30 112 30 112 48"/><path d="M96 20 C108 20 110 32 104 40 C100 46 92 44 92 36 C92 28 92 20 96 20 Z"/></svg>
+              <div class="thumb"><svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="48" rx="52" ry="22"/><ellipse cx="60" cy="46" rx="24" ry="9"/><ellipse class="b" cx="60" cy="47" rx="38" ry="15"/><path class="f" d="M8 48 C8 30 112 30 112 48"/><path d="M96 20 C108 20 110 32 104 40 C100 46 92 44 92 36 C92 28 92 20 96 20 Z"/></svg></div>
               <div>
                 <h3>ML for fusion ignition</h3>
                 <p>A two-stage decision tree pipeline trained on 100,000 simulated shots predicts ignition and power output.</p>
@@ -668,46 +620,22 @@
             </a>
           </div>
         </div>
-      </div>
     </section>
 
-    <section class="leather section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="binding">
-          <div class="contact-grid">
-            <div data-reveal>
-              <p class="label">Correspondence</p>
-              <h2 id="contact-title">Let&rsquo;s build something that <em>survives the real world.</em></h2>
-              <p>Open to collaborations in robotics, subsea systems, CNC automation, and anything that has to work outside the simulation.</p>
-              <a class="email" href="mailto:JakeSimeroth@gmail.com">JakeSimeroth@gmail.com</a>
-              <div class="socials">
-                <a class="btn btn-gold" href="https://www.linkedin.com/in/jake-simeroth/" target="_blank" rel="noopener">LinkedIn</a>
-                <a class="btn btn-gold" href="https://github.com/JakeSimeroth" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </div>
-            <div class="slip-wrap" data-reveal>
-              <aside class="slip" aria-label="Shop rules">
-                <h3>Rules of the shop</h3>
-                <ol>
-                  <li>Sketch it before you CAD it.</li>
-                  <li>Simulate it before you cut it.</li>
-                  <li>Measure twice, cut once, deburr always.</li>
-                  <li>Every robot gets an e-stop. No exceptions.</li>
-                  <li>If it works on the first try, <s>celebrate</s> check that it&rsquo;s plugged in.</li>
-                </ol>
-              </aside>
-              <svg class="seal" viewBox="0 0 96 96" aria-hidden="true"><path d="M91.6 48.0 L88.9 53.4 L88.1 58.8 L87.1 64.2 L83.7 68.6 L81.5 73.7 L74.6 74.6 L72.2 79.6 L69.2 84.6 L64.8 88.4 L58.9 88.7 L53.0 85.7 L48.0 87.8 L43.0 86.4 L37.6 86.9 L32.5 85.3 L29.3 80.4 L24.5 78.6 L18.4 77.6 L14.5 73.7 L12.2 68.7 L12.7 62.6 L7.9 58.8 L10.2 53.0 L7.4 48.0 L10.3 43.0 L11.9 38.3 L6.5 30.8 L14.7 28.8 L17.4 24.6 L17.9 17.9 L22.5 14.7 L28.5 14.3 L31.8 8.8 L37.6 9.2 L42.7 7.4 L48.0 6.5 L53.5 6.1 L58.6 8.4 L64.2 8.8 L69.0 11.6 L71.7 17.1 L75.8 20.2 L78.4 24.7 L81.0 28.9 L85.6 32.4 L85.6 37.9 L88.2 42.7Z" fill="url(#seal-grad)"/><circle cx="48" cy="48" r="29" fill="none" stroke="#5e130b" stroke-width="1.6" opacity=".7"/><circle cx="48" cy="48" r="25" fill="none" stroke="#e78a6c" stroke-width=".8" opacity=".35"/><text x="48" y="58" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="28" fill="#5e130b" stroke="#e78a6c" stroke-width=".5" stroke-opacity=".5">JS</text></svg>
-            </div>
-          </div>
-        <div class="colophon">
-          <span>Drawn and written by Jake Simeroth &middot; Seattle &middot; <span data-roman-year>MMXXVI</span></span>
-          <span class="mirror" aria-hidden="true" title="Hover to read">finis</span>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap" data-reveal>
+        <p class="label">Contact</p>
+        <h2 id="contact-title">Let&rsquo;s build something that <em>survives the real world.</em></h2>
+        <p>Open to collaborations in robotics, subsea systems, CNC automation, and anything that has to work outside the simulation.</p>
+        <a class="email" href="mailto:JakeSimeroth@gmail.com">JakeSimeroth@gmail.com</a>
+        <div class="socials">
+          <a class="btn btn-line" href="https://www.linkedin.com/in/jake-simeroth/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-line" href="https://github.com/JakeSimeroth" target="_blank" rel="noopener">GitHub</a>
         </div>
-        </div>
+        <p class="colophon">Jake Simeroth &middot; Seattle &middot; <span data-roman-year>MMXXVI</span></p>
       </div>
     </section>
   </main>
 
-  <div class="depth-gauge" aria-hidden="true"><div class="scale"></div><div class="needle"></div><div class="readout">depth 0 m</div></div>
 </body>
 </html>
