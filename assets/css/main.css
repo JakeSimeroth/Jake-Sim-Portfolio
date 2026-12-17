@@ -234,6 +234,7 @@ body::after {
 .anim-toggle:hover { color: var(--sanguine); }
 .anim-toggle:not(.is-ready) { visibility: hidden; }
 .hero-figure .step { white-space: nowrap; }
+@media (max-width: 560px) { .hero-figure .step { white-space: normal; text-align: center; } }
 
 /* ---------- Depth rule ---------- */
 .depth-gauge {

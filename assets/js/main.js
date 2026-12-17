@@ -182,7 +182,10 @@
   function makeTending(svg) {
     var q = function (id) { return svg.querySelector('#' + id); };
     var E = { sh: q('arm-shoulder'), el: q('arm-elbow'), wr: q('arm-wrist'), fa: q('finger-a'), fb: q('finger-b'),
-      door: q('door'), jaw: q('jaw'), sp: q('spindle'), flutes: q('flutes'), chips: q('chips'), pf: q('part-free'), pv: q('part-vise') };
+      door: q('door'), jaw: q('jaw'), sp: q('spindle'), flutes: q('flutes'), chips: q('chips'), pf: q('part-free'), pv: q('part-vise'),
+      scan: q('scan'), air: q('air'), ok: q('ok-mark') };
+    var specks = Array.prototype.slice.call(svg.querySelectorAll('#debris .debris')).map(function (el) { return { el: el, x: +el.getAttribute('data-x'), on: null }; });
+    var airLines = E.air ? Array.prototype.slice.call(E.air.querySelectorAll('.air')) : [];
     if (!E.sh || !E.el || !E.wr) return null;
     var SX = 150, SY = 385, L1 = 185, L2 = 175, L3 = 40, R2D = 180 / Math.PI;
     var P = {
@@ -190,14 +193,17 @@
       hUp: { x: 475, y: 216, p: 0 }, hUpApp: { x: 415, y: 216, p: 0 },
       stockUp: { x: 215, y: 330, p: 90 }, stock: { x: 215, y: 414, p: 90 },
       mid: { x: 330, y: 290, p: 90 }, viseUp: { x: 470, y: 288, p: 90 }, vise: { x: 470, y: 324, p: 90 },
-      finUp: { x: 277, y: 330, p: 90 }, fin: { x: 277, y: 414, p: 90 }
+      finUp: { x: 277, y: 330, p: 90 }, fin: { x: 277, y: 414, p: 90 },
+      exA: { x: 382, y: 280, p: 58 }, exB: { x: 465, y: 282, p: 66 },
+      chkA: { x: 412, y: 268, p: 38 }, chkB: { x: 418, y: 262, p: 54 }
     };
-    var START = { x: 300, y: 215, p: 70, g: 19, door: 0, jaw: 0, sp: 256, spx: 0, pfo: 1 };
+    var START = { x: 300, y: 215, p: 70, g: 19, door: 0, jaw: 0, sp: 256, spx: 0, pfo: 1, scan: 0, air: 0, debris: 4, cleaned: 0, ok: 0 };
     var st = Object.assign({}, START), part = 'stock', cut = false, spin = false, lastCut = null;
     var stepEl = document.querySelector('.hero-figure .step');
     var btn = document.querySelector('.anim-toggle');
-    var steps = ['Opening the door', 'Loading the stock', 'Closing up', 'Cutting the part', 'Opening the door', 'Unloading the part', 'Closing up'];
-    var numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.', 'vii.'];
+    var steps = ['Opening the door', 'Examining and cleaning the work area', 'Loading the stock', 'Examining the secured stock', 'Closing up',
+                 'Cutting the part', 'Opening the door', 'Unloading the part', 'Examining and cleaning the work area', 'Closing up'];
+    var numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.', 'vii.', 'viii.', 'ix.', 'x.'];
 
     function setCut(g, on) {
       g.querySelector('.part-raw').style.display = on ? 'none' : '';
@@ -228,6 +234,13 @@
             : part === 'fin' ? 'translate(277 414)' : 'translate(215 414)';
       E.pf.setAttribute('transform', t);
       if (cut !== lastCut) { setCut(E.pf, cut); setCut(E.pv, cut); lastCut = cut; }
+      if (E.scan) E.scan.style.opacity = st.scan;
+      if (E.air) E.air.style.opacity = st.air;
+      if (E.ok) E.ok.style.opacity = st.ok;
+      for (var k = 0; k < specks.length; k++) {
+        var on = k < Math.round(st.debris) && specks[k].x > st.cleaned;
+        if (on !== specks[k].on) { specks[k].el.style.display = on ? '' : 'none'; specks[k].on = on; }
+      }
     }
 
     /* chips */
@@ -237,7 +250,22 @@
       c.setAttribute('class', 'chalk chip'); c.style.display = 'none'; E.chips.appendChild(c);
       pool.push({ el: c, life: 0, x: 0, y: 0, vx: 0, vy: 0 });
     }
+    function spawn(x, y, vx, vy, life) {
+      for (var k = 0; k < pool.length; k++) if (pool[k].life <= 0) {
+        var c = pool[k];
+        c.x = x; c.y = y; c.vx = vx; c.vy = vy; c.life = life; c.el.style.display = ''; return;
+      }
+    }
+    var airPhase = 0;
     function frame() {
+      if (st.air > 0.5) {
+        airPhase = (airPhase - 1.8) % 22;
+        for (var a = 0; a < airLines.length; a++) airLines[a].style.strokeDashoffset = airPhase;
+        if (Math.random() < 0.45) {
+          var pr = st.p / R2D, ex = st.x + 95 * Math.cos(pr), ey = st.y + 95 * Math.sin(pr);
+          spawn(ex + Math.random() * 10, ey - Math.random() * 6, 1.6 + Math.random() * 2.4, -(Math.random() * 1.6 + 0.4), 22 + Math.random() * 14);
+        }
+      }
       if (spin) {
         flute = (flute + 1.6) % 10;
         E.flutes.setAttribute('transform', 'translate(0 ' + flute.toFixed(1) + ')');
@@ -267,6 +295,25 @@
     function move(pt, dur, ease) { cyc.to(st, { x: pt.x, y: pt.y, p: pt.p, duration: dur, ease: ease || 'power2.inOut' }); }
     function grip(v, dur) { cyc.to(st, { g: v, duration: dur || 0.25, ease: 'power1.inOut' }); }
     function set(fn) { cyc.call(fn); }
+    function dwell() { cyc.to({}, { duration: 1.15 }); }   /* one real second at the cycle's 1.15x pace */
+    function inspectAndClean() {
+      move(P.exA, 1.0);
+      cyc.to(st, { scan: 1, duration: 0.3 });
+      move(P.exB, 1.5, 'sine.inOut');
+      move(P.exA, 1.2, 'sine.inOut');
+      cyc.to(st, { scan: 0, duration: 0.3 });
+      set(function () { st.cleaned = 390; });
+      cyc.to(st, { air: 1, duration: 0.2 });
+      cyc.to(st, { x: P.exB.x, y: P.exB.y, p: P.exB.p, cleaned: 512, duration: 1.8, ease: 'sine.inOut' });
+      cyc.to(st, { air: 0, duration: 0.25 });
+    }
+    function inspectStock() {
+      move(P.chkA, 0.9);
+      cyc.to(st, { scan: 1, duration: 0.3 });
+      move(P.chkB, 1.1, 'sine.inOut');
+      move(P.chkA, 1.1, 'sine.inOut');
+      cyc.to(st, { scan: 0, ok: 1, duration: 0.35 });
+    }
     function openDoor() {
       move(P.hApp, 1.0); move(P.h, 0.45); grip(4);
       cyc.to(st, { y: P.hUp.y, door: -150, duration: 1.2 });
@@ -277,33 +324,37 @@
       cyc.to(st, { y: P.h.y, door: 0, duration: 1.1 });
       grip(19); move(P.hApp, 0.4); move(P.home, 0.9);
     }
-    step(0); openDoor();
-    step(1);
+    dwell(); step(0); openDoor();
+    dwell(); step(1); inspectAndClean();
+    dwell(); step(2);
     move(P.stockUp, 1.0); move(P.stock, 0.5); grip(17);
     set(function () { part = 'grip'; });
     move(P.stockUp, 0.5); move(P.mid, 0.6); move(P.viseUp, 0.7); move(P.vise, 0.45);
     set(function () { part = 'vise'; });
     cyc.to(st, { jaw: -17, duration: 0.4 }); grip(19);
-    move(P.viseUp, 0.35); move(P.mid, 0.5);
-    step(2); closeDoor();
-    step(3);
-    set(function () { spin = true; });
+    move(P.viseUp, 0.35);
+    dwell(); step(3); inspectStock();
+    dwell(); step(4); cyc.to(st, { ok: 0, duration: 0.3 }); closeDoor();
+    dwell(); step(5);
+    set(function () { spin = true; st.cleaned = 0; });
     cyc.to(st, { sp: 320, duration: 0.8 });
     set(function () { cut = true; });
     cyc.to(st, { spx: -10, duration: 0.5, ease: 'sine.inOut' }).to(st, { spx: 10, duration: 1.0, ease: 'sine.inOut' }).to(st, { spx: 0, duration: 0.5, ease: 'sine.inOut' });
+    cyc.to(st, { debris: 14, duration: 2.0, ease: 'none' }, '-=2.0');
     cyc.to(st, { sp: 256, duration: 0.7 });
     set(function () { spin = false; });
-    step(4); openDoor();
-    step(5);
+    dwell(); step(6); openDoor();
+    dwell(); step(7);
     move(P.viseUp, 1.0); move(P.vise, 0.45); grip(17);
     cyc.to(st, { jaw: 0, duration: 0.4 });
     set(function () { part = 'grip'; });
     move(P.viseUp, 0.4); move(P.mid, 0.6); move(P.finUp, 0.6); move(P.fin, 0.5); grip(19);
     set(function () { part = 'fin'; });
     move(P.finUp, 0.4);
-    step(6); closeDoor();
+    dwell(); step(8); inspectAndClean();
+    dwell(); step(9); closeDoor();
     cyc.to(st, { pfo: 0, duration: 0.5 });
-    set(function () { part = 'stock'; cut = false; });
+    set(function () { part = 'stock'; cut = false; st.debris = 4; st.cleaned = 0; });
     cyc.to(st, { pfo: 1, duration: 0.6 });
 
     var userPaused = false, visible = true, started = false;
