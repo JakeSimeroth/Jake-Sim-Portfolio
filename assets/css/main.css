@@ -140,6 +140,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.
 .drawing .hatch.cross { fill: url(#hatch-cross); }
 .drawing .dot { fill: var(--ink); }
 .drawing .note { font-family: var(--font-display); font-style: italic; font-size: 13.5px; fill: var(--ink); }
+/* labels sit on a parchment halo so no line ever runs through the lettering */
+.drawing .note { paint-order: stroke; stroke: var(--parch); stroke-width: 4px; stroke-linejoin: round; }
 .drawing .note.small { font-size: 12px; }
 .drawing .chalk-text { fill: var(--sanguine); }
 .drawing g.rough { filter: url(#rough); }
