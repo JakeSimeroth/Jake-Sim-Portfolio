@@ -1,75 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RL Airfoil Geometry Design | Jake Sim</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        .project-hero { height: 50vh; min-height: 400px; }
-        .project-content { background: var(--bg-color); position: relative; z-index: 20; padding-top: 2rem; }
-        .back-link { margin-bottom: 2rem; display: inline-block; color: var(--accent); }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RL airfoil geometry design | Jake Sim</title>
+  <meta name="description" content="Reinforcement learning coupled to XFOIL to optimize the lift-to-drag ratio of a NACA 0012 airfoil. A study by Jake Simeroth.">
+  <link rel="canonical" href="https://jakesim.com/project-airfoil.html">
+  <meta name="theme-color" content="#0d3b6e">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jake Sim">
+  <meta property="og:title" content="RL airfoil geometry design | Jake Sim">
+  <meta property="og:description" content="Reinforcement learning coupled to XFOIL to optimize the lift-to-drag ratio of a NACA 0012 airfoil. A study by Jake Simeroth.">
+  <meta property="og:url" content="https://jakesim.com/project-airfoil.html">
+  <meta property="og:image" content="https://jakesim.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    (function (d) {
+      var r = d.documentElement; r.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('motion');
+      setTimeout(function () { if (!window.__motionReady) r.classList.remove('motion'); }, 2500);
+    })(document);
+  </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
-<body>
-
-    <nav class="navbar">
-        <div class="logo"><a href="index.html">Jake Sim</a></div>
-        <ul class="nav-links">
-            <li><a href="index.html#projects">Back to Projects</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
-        </ul>
-    </nav>
-
-    <header class="hero project-hero">
-        <canvas id="plasmaCanvas"></canvas>
-        <div class="container hero-content">
-            <h1 class="headline">RL Airfoil Geometry Design</h1>
-            <p class="subheadline">Optimizing aerodynamic efficiency using Reinforcement Learning and XFOIL.</p>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch-ink" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#33241a" stroke-width=".7" opacity=".7"/></pattern>
+    <pattern id="hatch-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#33241a" stroke-width=".5" opacity=".45"/></pattern>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+    <linearGradient id="brass-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c97a"/><stop offset=".55" stop-color="#c8913a"/><stop offset="1" stop-color="#8a5a1f"/></linearGradient>
+  </defs>
+</svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="Jake Sim, home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g class="brand-gear"><path fill="url(#brass-grad)" stroke="#2b1a08" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd" d="M27.42 13.56 L27.91 3.29 A29 29 0 0 1 36.09 3.29 L36.58 13.56 A19 19 0 0 1 41.80 15.72 L49.41 8.81 A29 29 0 0 1 55.19 14.59 L48.28 22.20 A19 19 0 0 1 50.44 27.42 L60.71 27.91 A29 29 0 0 1 60.71 36.09 L50.44 36.58 A19 19 0 0 1 48.28 41.80 L55.19 49.41 A29 29 0 0 1 49.41 55.19 L41.80 48.28 A19 19 0 0 1 36.58 50.44 L36.09 60.71 A29 29 0 0 1 27.91 60.71 L27.42 50.44 A19 19 0 0 1 22.20 48.28 L14.59 55.19 A29 29 0 0 1 8.81 49.41 L15.72 41.80 A19 19 0 0 1 13.56 36.58 L3.29 36.09 A29 29 0 0 1 3.29 27.91 L13.56 27.42 A19 19 0 0 1 15.72 22.20 L8.81 14.59 A29 29 0 0 1 14.59 8.81 L22.20 15.72 A19 19 0 0 1 27.42 13.56 Z M32 23.5 A8.5 8.5 0 1 0 32 40.5 A8.5 8.5 0 1 0 32 23.5 Z"/></g></svg>
+        <span>Jake Sim</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#work"><span>01</span>Work</a></li>
+        <li><a href="index.html#method"><span>02</span>Method</a></li>
+        <li><a href="index.html#about"><span>03</span>About</a></li>
+        <li><a href="index.html#archive"><span>04</span>Archive</a></li>
+        <li><a href="index.html#contact"><span>05</span>Contact</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="blueprint page-hero">
+      <div class="wrap">
+        <a class="back" href="index.html#archive">&larr; Back to the portfolio</a>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow">Archive study</p>
+            <h1>RL airfoil geometry design</h1>
+            <p class="lead">Optimizing aerodynamic efficiency with reinforcement learning and XFOIL.</p>
+          </div>
+          <svg aria-hidden="true" viewBox="0 0 120 90" aria-hidden="true"><path class="f" d="M4 30 Q60 18 116 34 M4 62 Q60 72 116 58"/><path d="M14 48 C22 30 60 26 108 46 C70 54 30 58 14 48 Z"/><path class="f" d="M14 48 H108"/><path class="b" d="M58 40 V12 M54 17 L58 12 L62 17"/></svg>
         </div>
-    </header>
-
-    <main class="project-content">
-        <section class="section">
-            <div class="container">
-                <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
-                
-                <h2 class="section-title">Project Summary</h2>
-                <div class="about-content">
-                    <p>
-                        <strong>Overview:</strong> Aerodynamic shape optimization typically relies on computationally expensive CFD simulations or gradient-based methods that can get stuck in local optima. 
-                        This project explores a Reinforcement Learning (RL) approach to autonomously modify airfoil geometry to maximize the lift-to-drag ratio (Cl/Cd).
-                        By coupling a Python-based RL agent with the XFOIL solver, the system learns optimal shape modifications through trial-and-error interaction with the flow environment.
-                    </p>
-                    <p>
-                        <strong>Methodology:</strong> The environment is built around the NACA 0012 airfoil as a baseline. The RL agent observes the current state (Lift Coefficient, Drag Coefficient, and current geometry) and takes discrete actions to modify the shape parameters. 
-                                                The reward signal is directly tied to the improvement in the Lift-to-Drag ratio. The project implements a <strong>Q-Learning</strong> algorithm to derive an optimal policy for shape deformation.
-                    </p>
-                    <p>
-                        <strong>Key Outcomes:</strong>
-                        <ul style="list-style-type: disc; margin-left: 20px; color: var(--text-muted);">
-                            <li><strong>Automated Optimization Pipeline:</strong> Successfully integrated Python with the XFOIL executable to automate aerodynamic analysis steps (paneling, solving for alpha, parsing polar files) within the RL training loop.</li>
-                            <li><strong>Performance Gains:</strong> The agent successfully learned policies that modified the baseline NACA 0012 profile, achieving improved aerodynamic efficiency. Initial training runs demonstrated an increase in the Lift-to-Drag ratio from a baseline of ~10.6 to over <strong>10.9</strong> within just a few optimization steps.</li>
-                            <li><strong>Robust Handling of Solver Failures:</strong> Implemented error handling for non-convergence cases in XFOIL, ensuring the RL training process remains stable even when generated geometries are physically infeasible.</li>
-                        </ul>
-                    </p>
-                    <p>
-                        <em>Note: A separate investigation into Physics-Informed Neural Networks (PINNs) for flow field prediction was also conducted to potentially accelerate the evaluation step in future iterations.</em>
-                    </p>
-                    <br>
-                    <a href="https://github.com/JakeSimeroth/xfoil-reinforcement-learning-demo" target="_blank" class="btn primary-btn">View Code on GitHub</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact">
-        <div class="container footer-content">
-            <p class="copyright">&copy; 2026 Jake Sim. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+      </div>
+    </section>
+    <section class="parchment">
+      <div class="wrap">
+        <article class="codex" data-reveal>
+          <h2>Overview</h2>
+          <p>Aerodynamic shape optimization usually relies on expensive CFD runs or gradient-based methods that can get stuck in local optima. This project takes a reinforcement learning (RL) approach instead: an agent modifies airfoil geometry on its own to maximize the lift-to-drag ratio (Cl/Cd). Coupling a Python RL agent to the XFOIL solver lets the system learn useful shape changes by trial and error against the flow solution.</p>
+          <h2>Method</h2>
+          <p>The environment starts from a NACA 0012 baseline. The agent observes the current state (lift coefficient, drag coefficient and current geometry) and takes discrete actions that change the shape parameters. The reward is tied directly to the improvement in lift-to-drag ratio, and a <strong>Q-learning</strong> algorithm derives the policy for shape deformation.</p>
+          <h2>Outcomes</h2>
+          <ul>
+            <li><strong>Automated optimization pipeline.</strong> Python drives the XFOIL executable end to end inside the training loop: paneling, solving across angle of attack, and parsing polar files.</li>
+            <li><strong>Performance gains.</strong> The agent learned policies that improved on the NACA 0012 baseline, raising the lift-to-drag ratio from about 10.6 to over <strong>10.9</strong> within a few optimization steps.</li>
+            <li><strong>Robust to solver failures.</strong> Error handling for XFOIL non-convergence keeps training stable even when the agent proposes geometry that is not physically feasible.</li>
+          </ul>
+          <p class="aside">A separate look at physics-informed neural networks (PINNs) for flow field prediction explored ways to speed up the evaluation step in future iterations.</p>
+          <div class="btn-row"><a class="btn btn-brass" href="https://github.com/JakeSimeroth/xfoil-reinforcement-learning-demo" target="_blank" rel="noopener">View the code on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+        </article>
+      </div>
+    </section>
+    <section class="section blueprint deep contact" id="contact">
+      <div class="wrap">
+        <p class="eyebrow">Contact</p>
+        <a class="email" href="mailto:JakeSimeroth@gmail.com">JakeSimeroth@gmail.com</a>
+      <div class="footer-block" role="contentinfo">
+        <div>Drawn<b>J. Simeroth</b></div>
+        <div>Checked<b>J. Simeroth, again</b></div>
+        <div>Scale<b>1 : 1</b></div>
+        <div>Sheet<b>1 of 1</b></div>
+        <div>&copy;<b><span data-year>2026</span> Jake Sim</b></div>
+      </div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -1,134 +1,606 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Jake Simeroth, an engineer focused on Nuclear Fusion and Reinforcement Learning.">
-    <title>Jake Sim | Engineering Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jake Sim | Engineering Portfolio</title>
+  <meta name="description" content="Jake Simeroth is a Seattle mechanical engineer who designs, simulates and builds robots for the deep ocean, the machine shop and the apartment garden.">
+  <link rel="canonical" href="https://jakesim.com/">
+  <meta name="theme-color" content="#0d3b6e">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jake Sim">
+  <meta property="og:title" content="Jake Sim | Engineering Portfolio">
+  <meta property="og:description" content="Jake Simeroth is a Seattle mechanical engineer who designs, simulates and builds robots for the deep ocean, the machine shop and the apartment garden.">
+  <meta property="og:url" content="https://jakesim.com/">
+  <meta property="og:image" content="https://jakesim.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    (function (d) {
+      var r = d.documentElement; r.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('motion');
+      setTimeout(function () { if (!window.__motionReady) r.classList.remove('motion'); }, 2500);
+    })(document);
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jake Simeroth",
+  "alternateName": "Jake Sim",
+  "url": "https://jakesim.com/",
+  "jobTitle": "Mechanical Engineer",
+  "email": "mailto:JakeSimeroth@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Seattle",
+    "addressRegion": "WA",
+    "addressCountry": "US"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Washington"
+  },
+  "knowsAbout": [
+    "Subsea engineering",
+    "Robotics",
+    "CNC machining",
+    "Finite element analysis",
+    "Additive manufacturing",
+    "Garden automation"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/jake-simeroth/",
+    "https://github.com/JakeSimeroth"
+  ]
+}
+  </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
-<body>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch-ink" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#33241a" stroke-width=".7" opacity=".7"/></pattern>
+    <pattern id="hatch-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#33241a" stroke-width=".5" opacity=".45"/></pattern>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+    <linearGradient id="brass-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c97a"/><stop offset=".55" stop-color="#c8913a"/><stop offset="1" stop-color="#8a5a1f"/></linearGradient>
+  </defs>
+</svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Jake Sim, home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g class="brand-gear"><path fill="url(#brass-grad)" stroke="#2b1a08" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd" d="M27.42 13.56 L27.91 3.29 A29 29 0 0 1 36.09 3.29 L36.58 13.56 A19 19 0 0 1 41.80 15.72 L49.41 8.81 A29 29 0 0 1 55.19 14.59 L48.28 22.20 A19 19 0 0 1 50.44 27.42 L60.71 27.91 A29 29 0 0 1 60.71 36.09 L50.44 36.58 A19 19 0 0 1 48.28 41.80 L55.19 49.41 A29 29 0 0 1 49.41 55.19 L41.80 48.28 A19 19 0 0 1 36.58 50.44 L36.09 60.71 A29 29 0 0 1 27.91 60.71 L27.42 50.44 A19 19 0 0 1 22.20 48.28 L14.59 55.19 A29 29 0 0 1 8.81 49.41 L15.72 41.80 A19 19 0 0 1 13.56 36.58 L3.29 36.09 A29 29 0 0 1 3.29 27.91 L13.56 27.42 A19 19 0 0 1 15.72 22.20 L8.81 14.59 A29 29 0 0 1 14.59 8.81 L22.20 15.72 A19 19 0 0 1 27.42 13.56 Z M32 23.5 A8.5 8.5 0 1 0 32 40.5 A8.5 8.5 0 1 0 32 23.5 Z"/></g></svg>
+        <span>Jake Sim</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#work"><span>01</span>Work</a></li>
+        <li><a href="#method"><span>02</span>Method</a></li>
+        <li><a href="#about"><span>03</span>About</a></li>
+        <li><a href="#archive"><span>04</span>Archive</a></li>
+        <li><a href="#contact"><span>05</span>Contact</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <nav class="navbar">
-        <div class="logo"><a href="index.html">Jake Sim</a></div>
-        <ul class="nav-links">
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="index.html#projects">Projects</a></li>
-            <li><a href="#in-progress">In Progress</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
-    <header class="hero">
-        <canvas id="plasmaCanvas"></canvas>
-        <div class="container hero-content">
-            <h1 class="headline">Simulate the future.<br>Build real systems.</h1>
-            <p class="subheadline">Applying mechanical engineering analysis tools and reinforcement learning to solve high-energy challenges.</p>
-            <a href="#projects" class="btn primary-btn">View My Work</a>
+  <main id="main">
+    <section class="hero blueprint" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Mechanical engineer &middot; Seattle, WA</p>
+          <h1 id="hero-title">
+            <span class="line">Sketched by hand.</span>
+            <span class="line">Proven in simulation.</span>
+            <span class="line"><em>Built for the real world.</em></span>
+          </h1>
+          <p class="lead">I'm <strong>Jake Simeroth</strong>. I design robots and mechanisms for places that are hard on hardware: the deep ocean, the machine shop, and a Seattle apartment balcony. The work runs from the first sketch, through simulation, to parts that get machined, assembled and tested.</p>
+          <div class="hero-actions">
+            <a class="btn btn-brass" href="#work">See the work <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-line" href="#contact">Get in touch</a>
+          </div>
         </div>
-    </header>
+        <figure class="hero-figure">
+          <svg class="gears" viewBox="50 110 630 520" role="img" aria-label="Line drawing of a five-gear spur gear train. The gears turn as the page scrolls.">
+  <g class="construction" aria-hidden="true">
+    <circle class="construct" cx="340" cy="380" r="210" stroke-dasharray="2 6"/>
+    <circle class="construct" cx="340" cy="380" r="252"/>
+    <path class="construct" d="M155.8 447 L556.8 282.1 M60 380 H660 M340 120 V620"/>
+  </g>
+  <g transform="translate(340.0 380.0)"><circle class="pitch" r="126.0"/><g class="gear" data-ratio="1.00000" data-phase="0.000" transform="rotate(0.000)"><path class="ink gear-outline" d="M117.09 -6.14 Q125.89 -5.27 132.97 -3.02 A133.00 133.00 0 0 1 132.97 3.02 Q125.89 5.27 117.09 6.14 A117.25 117.25 0 0 1 116.38 14.29 Q124.89 16.67 131.47 20.12 A133.00 133.00 0 0 1 130.42 26.06 Q123.06 27.05 114.24 26.38 A117.25 117.25 0 0 1 112.13 34.28 Q120.10 38.10 125.98 42.64 A133.00 133.00 0 0 1 123.91 48.31 Q116.50 48.01 107.93 45.81 A117.25 117.25 0 0 1 104.47 53.23 Q111.66 58.38 116.66 63.87 A133.00 133.00 0 0 1 113.64 69.10 Q106.39 67.51 98.33 63.86 A117.25 117.25 0 0 1 93.64 70.56 Q99.82 76.88 103.80 83.16 A133.00 133.00 0 0 1 99.92 87.78 Q93.05 84.96 85.75 79.96 A117.25 117.25 0 0 1 79.96 85.75 Q84.96 93.05 87.78 99.92 A133.00 133.00 0 0 1 83.16 103.80 Q76.88 99.82 70.56 93.64 A117.25 117.25 0 0 1 63.86 98.33 Q67.51 106.39 69.10 113.64 A133.00 133.00 0 0 1 63.87 116.66 Q58.38 111.66 53.23 104.47 A117.25 117.25 0 0 1 45.81 107.93 Q48.01 116.50 48.31 123.91 A133.00 133.00 0 0 1 42.64 125.98 Q38.10 120.10 34.28 112.13 A117.25 117.25 0 0 1 26.38 114.24 Q27.05 123.06 26.06 130.42 A133.00 133.00 0 0 1 20.12 131.47 Q16.67 124.89 14.29 116.38 A117.25 117.25 0 0 1 6.14 117.09 Q5.27 125.89 3.02 132.97 A133.00 133.00 0 0 1 -3.02 132.97 Q-5.27 125.89 -6.14 117.09 A117.25 117.25 0 0 1 -14.29 116.38 Q-16.67 124.89 -20.12 131.47 A133.00 133.00 0 0 1 -26.06 130.42 Q-27.05 123.06 -26.38 114.24 A117.25 117.25 0 0 1 -34.28 112.13 Q-38.10 120.10 -42.64 125.98 A133.00 133.00 0 0 1 -48.31 123.91 Q-48.01 116.50 -45.81 107.93 A117.25 117.25 0 0 1 -53.23 104.47 Q-58.38 111.66 -63.87 116.66 A133.00 133.00 0 0 1 -69.10 113.64 Q-67.51 106.39 -63.86 98.33 A117.25 117.25 0 0 1 -70.56 93.64 Q-76.88 99.82 -83.16 103.80 A133.00 133.00 0 0 1 -87.78 99.92 Q-84.96 93.05 -79.96 85.75 A117.25 117.25 0 0 1 -85.75 79.96 Q-93.05 84.96 -99.92 87.78 A133.00 133.00 0 0 1 -103.80 83.16 Q-99.82 76.88 -93.64 70.56 A117.25 117.25 0 0 1 -98.33 63.86 Q-106.39 67.51 -113.64 69.10 A133.00 133.00 0 0 1 -116.66 63.87 Q-111.66 58.38 -104.47 53.23 A117.25 117.25 0 0 1 -107.93 45.81 Q-116.50 48.01 -123.91 48.31 A133.00 133.00 0 0 1 -125.98 42.64 Q-120.10 38.10 -112.13 34.28 A117.25 117.25 0 0 1 -114.24 26.38 Q-123.06 27.05 -130.42 26.06 A133.00 133.00 0 0 1 -131.47 20.12 Q-124.89 16.67 -116.38 14.29 A117.25 117.25 0 0 1 -117.09 6.14 Q-125.89 5.27 -132.97 3.02 A133.00 133.00 0 0 1 -132.97 -3.02 Q-125.89 -5.27 -117.09 -6.14 A117.25 117.25 0 0 1 -116.38 -14.29 Q-124.89 -16.67 -131.47 -20.12 A133.00 133.00 0 0 1 -130.42 -26.06 Q-123.06 -27.05 -114.24 -26.38 A117.25 117.25 0 0 1 -112.13 -34.28 Q-120.10 -38.10 -125.98 -42.64 A133.00 133.00 0 0 1 -123.91 -48.31 Q-116.50 -48.01 -107.93 -45.81 A117.25 117.25 0 0 1 -104.47 -53.23 Q-111.66 -58.38 -116.66 -63.87 A133.00 133.00 0 0 1 -113.64 -69.10 Q-106.39 -67.51 -98.33 -63.86 A117.25 117.25 0 0 1 -93.64 -70.56 Q-99.82 -76.88 -103.80 -83.16 A133.00 133.00 0 0 1 -99.92 -87.78 Q-93.05 -84.96 -85.75 -79.96 A117.25 117.25 0 0 1 -79.96 -85.75 Q-84.96 -93.05 -87.78 -99.92 A133.00 133.00 0 0 1 -83.16 -103.80 Q-76.88 -99.82 -70.56 -93.64 A117.25 117.25 0 0 1 -63.86 -98.33 Q-67.51 -106.39 -69.10 -113.64 A133.00 133.00 0 0 1 -63.87 -116.66 Q-58.38 -111.66 -53.23 -104.47 A117.25 117.25 0 0 1 -45.81 -107.93 Q-48.01 -116.50 -48.31 -123.91 A133.00 133.00 0 0 1 -42.64 -125.98 Q-38.10 -120.10 -34.28 -112.13 A117.25 117.25 0 0 1 -26.38 -114.24 Q-27.05 -123.06 -26.06 -130.42 A133.00 133.00 0 0 1 -20.12 -131.47 Q-16.67 -124.89 -14.29 -116.38 A117.25 117.25 0 0 1 -6.14 -117.09 Q-5.27 -125.89 -3.02 -132.97 A133.00 133.00 0 0 1 3.02 -132.97 Q5.27 -125.89 6.14 -117.09 A117.25 117.25 0 0 1 14.29 -116.38 Q16.67 -124.89 20.12 -131.47 A133.00 133.00 0 0 1 26.06 -130.42 Q27.05 -123.06 26.38 -114.24 A117.25 117.25 0 0 1 34.28 -112.13 Q38.10 -120.10 42.64 -125.98 A133.00 133.00 0 0 1 48.31 -123.91 Q48.01 -116.50 45.81 -107.93 A117.25 117.25 0 0 1 53.23 -104.47 Q58.38 -111.66 63.87 -116.66 A133.00 133.00 0 0 1 69.10 -113.64 Q67.51 -106.39 63.86 -98.33 A117.25 117.25 0 0 1 70.56 -93.64 Q76.88 -99.82 83.16 -103.80 A133.00 133.00 0 0 1 87.78 -99.92 Q84.96 -93.05 79.96 -85.75 A117.25 117.25 0 0 1 85.75 -79.96 Q93.05 -84.96 99.92 -87.78 A133.00 133.00 0 0 1 103.80 -83.16 Q99.82 -76.88 93.64 -70.56 A117.25 117.25 0 0 1 98.33 -63.86 Q106.39 -67.51 113.64 -69.10 A133.00 133.00 0 0 1 116.66 -63.87 Q111.66 -58.38 104.47 -53.23 A117.25 117.25 0 0 1 107.93 -45.81 Q116.50 -48.01 123.91 -48.31 A133.00 133.00 0 0 1 125.98 -42.64 Q120.10 -38.10 112.13 -34.28 A117.25 117.25 0 0 1 114.24 -26.38 Q123.06 -27.05 130.42 -26.06 A133.00 133.00 0 0 1 131.47 -20.12 Q124.89 -16.67 116.38 -14.29 A117.25 117.25 0 0 1 117.09 -6.14 Z"/><circle class="ink" r="106.0"/><circle class="ink" r="30"/><line class="ink thin" x1="30.8" y1="1.0" x2="104.2" y2="20.7"/><line class="ink thin" x1="27.2" y1="14.5" x2="100.6" y2="34.2"/><line class="ink thin" x1="14.5" y1="27.2" x2="34.2" y2="100.6"/><line class="ink thin" x1="1.0" y1="30.8" x2="20.7" y2="104.2"/><line class="ink thin" x1="-16.3" y1="26.2" x2="-70.0" y2="79.9"/><line class="ink thin" x1="-26.2" y1="16.3" x2="-79.9" y2="70.0"/><line class="ink thin" x1="-30.8" y1="-1.0" x2="-104.2" y2="-20.7"/><line class="ink thin" x1="-27.2" y1="-14.5" x2="-100.6" y2="-34.2"/><line class="ink thin" x1="-14.5" y1="-27.2" x2="-34.2" y2="-100.6"/><line class="ink thin" x1="-1.0" y1="-30.8" x2="-20.7" y2="-104.2"/><line class="ink thin" x1="16.3" y1="-26.2" x2="70.0" y2="-79.9"/><line class="ink thin" x1="26.2" y1="-16.3" x2="79.9" y2="-70.0"/><path class="ink thin" d="M-5.9 -11.6 L-5.9 -17.0 L5.9 -17.0 L5.9 -11.6 A13 13 0 1 1 -5.9 -11.6"/></g><path class="center" d="M-141 0H141M0 -141V141"/></g>
+<g transform="translate(474.1 267.5)"><circle class="pitch" r="49.0"/><g class="gear" data-ratio="-2.57143" data-phase="24.286" transform="rotate(24.286)"><path class="ink gear-outline" d="M39.89 -5.40 Q48.72 -5.26 55.90 -3.27 A56.00 56.00 0 0 1 55.90 3.27 Q48.72 5.26 39.89 5.40 A40.25 40.25 0 0 1 38.28 12.44 Q46.17 16.40 51.79 21.31 A56.00 56.00 0 0 1 48.95 27.20 Q41.61 25.88 33.59 22.17 A40.25 40.25 0 0 1 29.09 27.82 Q34.49 34.81 37.41 41.67 A56.00 56.00 0 0 1 32.30 45.74 Q26.26 41.37 20.64 34.55 A40.25 40.25 0 0 1 14.14 37.68 Q15.97 46.32 15.62 53.78 A56.00 56.00 0 0 1 9.26 55.23 Q5.71 48.67 3.61 40.09 A40.25 40.25 0 0 1 -3.61 40.09 Q-5.71 48.67 -9.26 55.23 A56.00 56.00 0 0 1 -15.62 53.78 Q-15.97 46.32 -14.14 37.68 A40.25 40.25 0 0 1 -20.64 34.55 Q-26.26 41.37 -32.30 45.74 A56.00 56.00 0 0 1 -37.41 41.67 Q-34.49 34.81 -29.09 27.82 A40.25 40.25 0 0 1 -33.59 22.17 Q-41.61 25.88 -48.95 27.20 A56.00 56.00 0 0 1 -51.79 21.31 Q-46.17 16.40 -38.28 12.44 A40.25 40.25 0 0 1 -39.89 5.40 Q-48.72 5.26 -55.90 3.27 A56.00 56.00 0 0 1 -55.90 -3.27 Q-48.72 -5.26 -39.89 -5.40 A40.25 40.25 0 0 1 -38.28 -12.44 Q-46.17 -16.40 -51.79 -21.31 A56.00 56.00 0 0 1 -48.95 -27.20 Q-41.61 -25.88 -33.59 -22.17 A40.25 40.25 0 0 1 -29.09 -27.82 Q-34.49 -34.81 -37.41 -41.67 A56.00 56.00 0 0 1 -32.30 -45.74 Q-26.26 -41.37 -20.64 -34.55 A40.25 40.25 0 0 1 -14.14 -37.68 Q-15.97 -46.32 -15.62 -53.78 A56.00 56.00 0 0 1 -9.26 -55.23 Q-5.71 -48.67 -3.61 -40.09 A40.25 40.25 0 0 1 3.61 -40.09 Q5.71 -48.67 9.26 -55.23 A56.00 56.00 0 0 1 15.62 -53.78 Q15.97 -46.32 14.14 -37.68 A40.25 40.25 0 0 1 20.64 -34.55 Q26.26 -41.37 32.30 -45.74 A56.00 56.00 0 0 1 37.41 -41.67 Q34.49 -34.81 29.09 -27.82 A40.25 40.25 0 0 1 33.59 -22.17 Q41.61 -25.88 48.95 -27.20 A56.00 56.00 0 0 1 51.79 -21.31 Q46.17 -16.40 38.28 -12.44 A40.25 40.25 0 0 1 39.89 -5.40 Z"/><circle class="ink thin" r="31.9"/><circle class="ink thin" r="20"/><circle class="ink thin" cx="29.2" cy="10.6" r="4.1"/><circle class="ink thin" cx="-10.6" cy="29.2" r="4.1"/><circle class="ink thin" cx="-29.2" cy="-10.6" r="4.1"/><circle class="ink thin" cx="10.6" cy="-29.2" r="4.1"/><path class="ink thin" d="M-4.0 -8.0 L-4.0 -13.0 L4.0 -13.0 L4.0 -8.0 A9 9 0 1 1 -4.0 -8.0"/></g><path class="center" d="M-64 0H64M0 -64V64"/></g>
+<g transform="translate(155.8 447.0)"><circle class="pitch" r="70.0"/><g class="gear" data-ratio="-1.80000" data-phase="619.000" transform="rotate(619.000)"><path class="ink gear-outline" d="M60.98 -5.76 Q69.80 -5.27 76.94 -3.14 A77.00 77.00 0 0 1 76.94 3.14 Q69.80 5.27 60.98 5.76 A61.25 61.25 0 0 1 59.77 13.36 Q68.01 16.56 74.14 20.78 A77.00 77.00 0 0 1 72.20 26.76 Q64.76 26.58 56.21 24.33 A61.25 61.25 0 0 1 52.72 31.18 Q59.57 36.77 64.09 42.68 A77.00 77.00 0 0 1 60.39 47.77 Q53.38 45.29 45.94 40.51 A61.25 61.25 0 0 1 40.51 45.94 Q45.29 53.38 47.77 60.39 A77.00 77.00 0 0 1 42.68 64.09 Q36.77 59.57 31.18 52.72 A61.25 61.25 0 0 1 24.33 56.21 Q26.58 64.76 26.76 72.20 A77.00 77.00 0 0 1 20.78 74.14 Q16.56 68.01 13.36 59.77 A61.25 61.25 0 0 1 5.76 60.98 Q5.27 69.80 3.14 76.94 A77.00 77.00 0 0 1 -3.14 76.94 Q-5.27 69.80 -5.76 60.98 A61.25 61.25 0 0 1 -13.36 59.77 Q-16.56 68.01 -20.78 74.14 A77.00 77.00 0 0 1 -26.76 72.20 Q-26.58 64.76 -24.33 56.21 A61.25 61.25 0 0 1 -31.18 52.72 Q-36.77 59.57 -42.68 64.09 A77.00 77.00 0 0 1 -47.77 60.39 Q-45.29 53.38 -40.51 45.94 A61.25 61.25 0 0 1 -45.94 40.51 Q-53.38 45.29 -60.39 47.77 A77.00 77.00 0 0 1 -64.09 42.68 Q-59.57 36.77 -52.72 31.18 A61.25 61.25 0 0 1 -56.21 24.33 Q-64.76 26.58 -72.20 26.76 A77.00 77.00 0 0 1 -74.14 20.78 Q-68.01 16.56 -59.77 13.36 A61.25 61.25 0 0 1 -60.98 5.76 Q-69.80 5.27 -76.94 3.14 A77.00 77.00 0 0 1 -76.94 -3.14 Q-69.80 -5.27 -60.98 -5.76 A61.25 61.25 0 0 1 -59.77 -13.36 Q-68.01 -16.56 -74.14 -20.78 A77.00 77.00 0 0 1 -72.20 -26.76 Q-64.76 -26.58 -56.21 -24.33 A61.25 61.25 0 0 1 -52.72 -31.18 Q-59.57 -36.77 -64.09 -42.68 A77.00 77.00 0 0 1 -60.39 -47.77 Q-53.38 -45.29 -45.94 -40.51 A61.25 61.25 0 0 1 -40.51 -45.94 Q-45.29 -53.38 -47.77 -60.39 A77.00 77.00 0 0 1 -42.68 -64.09 Q-36.77 -59.57 -31.18 -52.72 A61.25 61.25 0 0 1 -24.33 -56.21 Q-26.58 -64.76 -26.76 -72.20 A77.00 77.00 0 0 1 -20.78 -74.14 Q-16.56 -68.01 -13.36 -59.77 A61.25 61.25 0 0 1 -5.76 -60.98 Q-5.27 -69.80 -3.14 -76.94 A77.00 77.00 0 0 1 3.14 -76.94 Q5.27 -69.80 5.76 -60.98 A61.25 61.25 0 0 1 13.36 -59.77 Q16.56 -68.01 20.78 -74.14 A77.00 77.00 0 0 1 26.76 -72.20 Q26.58 -64.76 24.33 -56.21 A61.25 61.25 0 0 1 31.18 -52.72 Q36.77 -59.57 42.68 -64.09 A77.00 77.00 0 0 1 47.77 -60.39 Q45.29 -53.38 40.51 -45.94 A61.25 61.25 0 0 1 45.94 -40.51 Q53.38 -45.29 60.39 -47.77 A77.00 77.00 0 0 1 64.09 -42.68 Q59.57 -36.77 52.72 -31.18 A61.25 61.25 0 0 1 56.21 -24.33 Q64.76 -26.58 72.20 -26.76 A77.00 77.00 0 0 1 74.14 -20.78 Q68.01 -16.56 59.77 -13.36 A61.25 61.25 0 0 1 60.98 -5.76 Z"/><circle class="ink thin" r="52.9"/><circle class="ink thin" r="20"/><circle class="ink thin" cx="39.1" cy="14.2" r="14.6"/><circle class="ink thin" cx="-1.5" cy="41.6" r="14.6"/><circle class="ink thin" cx="-40.0" cy="11.5" r="14.6"/><circle class="ink thin" cx="-23.3" cy="-34.5" r="14.6"/><circle class="ink thin" cx="25.6" cy="-32.8" r="14.6"/><path class="ink thin" d="M-4.0 -8.0 L-4.0 -13.0 L4.0 -13.0 L4.0 -8.0 A9 9 0 1 1 -4.0 -8.0"/></g><path class="center" d="M-85 0H85M0 -85V85"/></g>
+<g transform="translate(175.3 557.3)"><circle class="pitch" r="42.0"/><g class="gear" data-ratio="3.00000" data-phase="-653.333" transform="rotate(-653.333)"><path class="ink gear-outline" d="M32.84 -5.20 Q41.67 -5.26 48.89 -3.33 A49.00 49.00 0 0 1 48.89 3.33 Q41.67 5.26 32.84 5.20 A33.25 33.25 0 0 1 31.04 11.92 Q38.72 16.28 44.00 21.56 A49.00 49.00 0 0 1 40.67 27.33 Q33.46 25.39 25.84 20.92 A33.25 33.25 0 0 1 20.92 25.84 Q25.39 33.46 27.33 40.67 A49.00 49.00 0 0 1 21.56 44.00 Q16.28 38.72 11.92 31.04 A33.25 33.25 0 0 1 5.20 32.84 Q5.26 41.67 3.33 48.89 A49.00 49.00 0 0 1 -3.33 48.89 Q-5.26 41.67 -5.20 32.84 A33.25 33.25 0 0 1 -11.92 31.04 Q-16.28 38.72 -21.56 44.00 A49.00 49.00 0 0 1 -27.33 40.67 Q-25.39 33.46 -20.92 25.84 A33.25 33.25 0 0 1 -25.84 20.92 Q-33.46 25.39 -40.67 27.33 A49.00 49.00 0 0 1 -44.00 21.56 Q-38.72 16.28 -31.04 11.92 A33.25 33.25 0 0 1 -32.84 5.20 Q-41.67 5.26 -48.89 3.33 A49.00 49.00 0 0 1 -48.89 -3.33 Q-41.67 -5.26 -32.84 -5.20 A33.25 33.25 0 0 1 -31.04 -11.92 Q-38.72 -16.28 -44.00 -21.56 A49.00 49.00 0 0 1 -40.67 -27.33 Q-33.46 -25.39 -25.84 -20.92 A33.25 33.25 0 0 1 -20.92 -25.84 Q-25.39 -33.46 -27.33 -40.67 A49.00 49.00 0 0 1 -21.56 -44.00 Q-16.28 -38.72 -11.92 -31.04 A33.25 33.25 0 0 1 -5.20 -32.84 Q-5.26 -41.67 -3.33 -48.89 A49.00 49.00 0 0 1 3.33 -48.89 Q5.26 -41.67 5.20 -32.84 A33.25 33.25 0 0 1 11.92 -31.04 Q16.28 -38.72 21.56 -44.00 A49.00 49.00 0 0 1 27.33 -40.67 Q25.39 -33.46 20.92 -25.84 A33.25 33.25 0 0 1 25.84 -20.92 Q33.46 -25.39 40.67 -27.33 A49.00 49.00 0 0 1 44.00 -21.56 Q38.72 -16.28 31.04 -11.92 A33.25 33.25 0 0 1 32.84 -5.20 Z"/><circle class="ink thin" r="13"/><path class="ink thin" d="M-2.7 -5.4 L-2.7 -10.0 L2.7 -10.0 L2.7 -5.4 A6 6 0 1 1 -2.7 -5.4"/></g><path class="center" d="M-57 0H57M0 -57V57"/></g>
+<g transform="translate(556.8 282.1)"><circle class="pitch" r="35.0"/><g class="gear" data-ratio="3.60000" data-phase="152.000" transform="rotate(152.000)"><path class="ink gear-outline" d="M25.79 -4.92 Q34.60 -5.25 41.86 -3.43 A42.00 42.00 0 0 1 41.86 3.43 Q34.60 5.25 25.79 4.92 A26.25 26.25 0 0 1 23.75 11.18 Q31.08 16.09 35.88 21.83 A42.00 42.00 0 0 1 31.85 27.38 Q24.91 24.59 17.97 19.14 A26.25 26.25 0 0 1 12.65 23.00 Q15.69 31.29 16.19 38.75 A42.00 42.00 0 0 1 9.68 40.87 Q5.70 34.53 3.29 26.04 A26.25 26.25 0 0 1 -3.29 26.04 Q-5.70 34.53 -9.68 40.87 A42.00 42.00 0 0 1 -16.19 38.75 Q-15.69 31.29 -12.65 23.00 A26.25 26.25 0 0 1 -17.97 19.14 Q-24.91 24.59 -31.85 27.38 A42.00 42.00 0 0 1 -35.88 21.83 Q-31.08 16.09 -23.75 11.18 A26.25 26.25 0 0 1 -25.79 4.92 Q-34.60 5.25 -41.86 3.43 A42.00 42.00 0 0 1 -41.86 -3.43 Q-34.60 -5.25 -25.79 -4.92 A26.25 26.25 0 0 1 -23.75 -11.18 Q-31.08 -16.09 -35.88 -21.83 A42.00 42.00 0 0 1 -31.85 -27.38 Q-24.91 -24.59 -17.97 -19.14 A26.25 26.25 0 0 1 -12.65 -23.00 Q-15.69 -31.29 -16.19 -38.75 A42.00 42.00 0 0 1 -9.68 -40.87 Q-5.70 -34.53 -3.29 -26.04 A26.25 26.25 0 0 1 3.29 -26.04 Q5.70 -34.53 9.68 -40.87 A42.00 42.00 0 0 1 16.19 -38.75 Q15.69 -31.29 12.65 -23.00 A26.25 26.25 0 0 1 17.97 -19.14 Q24.91 -24.59 31.85 -27.38 A42.00 42.00 0 0 1 35.88 -21.83 Q31.08 -16.09 23.75 -11.18 A26.25 26.25 0 0 1 25.79 -4.92 Z"/><circle class="ink thin" r="13"/><path class="ink thin" d="M-2.7 -5.4 L-2.7 -10.0 L2.7 -10.0 L2.7 -5.4 A6 6 0 1 1 -2.7 -5.4"/></g><path class="center" d="M-50 0H50M0 -50V50"/></g>
 
-    <main>
-        <section id="about" class="section">
-            <div class="container">
-                <h2 class="section-title">About Me</h2>
-                <div class="about-content">
-                    <p>
-                        Hello! I'm Jake, a mechanical engineer based in Seattle.
-                        I specialize in bridging the gap between theoretical simulation and physical implementation, with a focus on nuclear fusion and autonomous systems.
-                    </p>
-                    <p>
-                        My work leverages deep reinforcement learning to optimize complex geometries and control systems for high-energy applications.
-                    </p>
-                </div>
-            </div>
-        </section>
+  <g class="annot" aria-hidden="true">
+    <path class="dim" d="M250.0 272.8 L238.4 259.0 M434.2 220.0 L372.5 146.5"/>
+    <path class="dim" d="M243.6 265.1 L377.7 152.6"/>
+    <path class="dim-arrow" d="M243.6 265.1 L248.5 257.0 L252.4 261.6 Z"/><path class="dim-arrow" d="M377.7 152.6 L372.7 160.7 L368.8 156.1 Z"/>
+    <text class="label" transform="translate(305.5 202.7) rotate(-40)" text-anchor="middle">a = 175</text>
+    <path class="dim" d="M395 475 L428 560 H478"/><circle class="dim-arrow" cx="395" cy="475" r="2.2"/>
+    <text class="label" x="432" y="555">z = 36, m = 7</text>
+    <path class="dim" d="M590 312 L612 362 H662"/><circle class="dim-arrow" cx="590" cy="312" r="2.2"/>
+    <text class="label brass" x="664" y="382" text-anchor="end">speed ratio 3.6 : 1</text>
+    <text class="label brass" x="70" y="150">fig. 1</text>
+  </g>
+  <circle class="gear-hit" cx="340" cy="380" r="134" fill="transparent" aria-hidden="true"/>
+</svg>
+          <figcaption>Spur gear train, z 36 : 14 : 20 : 12 : 10. Scroll to drive it.</figcaption>
+        </figure>
+      </div>
+      <div class="title-block" aria-hidden="true">
+        <div>Dwg no.<b>JS-001</b></div>
+        <div>Title<b>Portfolio</b></div>
+        <div>Scale<b>1 : 1</b></div>
+        <div>Rev<b>D</b></div>
+      </div>
+    </section>
 
-        <section id="projects" class="section">
-            <div class="container">
-                <h2 class="section-title">Projects</h2>
-                <div class="projects-grid">
-                    
-                    <div class="project-card">
-                        <div class="project-visual">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Airfoil_lift_pressure_contours.jpg" alt="Airfoil CFD Pressure Contours">
-                        </div>
-                        <div class="card-content">
-                            <h3>RL Airfoil Geometry Design</h3>
-                            <p>Application of reinforcement learning algorithms to optimize airfoil shapes for aerodynamic efficiency and performance.</p>
-                            <div class="tags">
-                                <span>Python</span>
-                                <span>Reinforcement Learning</span>
-                                <span>Aerodynamics</span>
-                            </div>
-                            <a href="project-airfoil.html" class="project-link">Learn More &rarr;</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-visual">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Interior_of_JET.jpg/800px-Interior_of_JET.jpg" alt="JET Fusion Reactor Interior">
-                        </div>
-                        <div class="card-content">
-                            <h3>RL for Fusion Ignition</h3>
-                            <p>Simulation of fusion ignition conditions utilizing reinforcement learning to control plasma stability and confinement parameters.</p>
-                            <div class="tags">
-                                <span>Google Colab</span>
-                                <span>Python</span>
-                                <span>Nuclear Physics</span>
-                            </div>
-                            <a href="project-ignition.html" class="project-link">Learn More &rarr;</a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="in-progress" class="section">
-            <div class="container">
-                <h2 class="section-title">In Progress</h2>
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="project-visual">
-                            <img src="https://placehold.co/600x400/1a1a1d/8b5cf6?text=Plasma+Simulation" alt="Plasma Simulation Visualization">
-                        </div>
-                        <div class="card-content">
-                            <h3>Magnetohydrodynamic Plasma Confinement Simulation</h3>
-                            <p>Developing particle-in-cell simulations of plasma confinement and magnetic field interactions using WarpX, an open-source electromagnetic PIC code, to model fusion-relevant plasma dynamics and instabilities.</p>
-                            <div class="tags">
-                                <span>WarpX</span>
-                                <span>Plasma Physics</span>
-                                <span>PIC Simulation</span>
-                                <span>Python</span>
-                            </div>
-                            <a href="#" class="project-link">View Details &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer id="contact">
-        <div class="container footer-content">
-            <h2>Let's work together.</h2>
-            <p>Open for collaborations in computational physics and robotics.</p>
-            <a href="mailto:JakeSimeroth@gmail.com" class="email-link">JakeSimeroth@gmail.com</a>
+    <section class="parchment" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">The folio</p>
+          <h2 id="work-title">Current work, <em>from sketch to steel</em></h2>
+          <p>Four threads, one method: design it, simulate it, then make it survive contact with reality.</p>
+        </header>
+        <div class="plates">
+        <article class="plate" id="deep-sea">
+          <figure class="plate-figure" data-reveal>
+            <div class="plate-frame"><svg class="sketch" viewBox="0 0 400 300" role="img" aria-labelledby="sea-t sea-d"><title id="sea-t">Sketch of a titanium pressure housing in section</title><desc id="sea-d">A cylindrical titanium housing with a hemispherical end and a bolted flange with penetrator connectors, drawn in section with hatching. Arrows show seawater pressing in from all sides, labeled rated 6,000 meters, about 60 megapascals.</desc><g class="rough"><path class="chalk faint ink-draw" d="M96.2 69.8 L93.5 74.3 L90.4 78.4 L86.8 81.9 L82.9 84.8 L78.7 87.2 L74.3 89.0 L69.9 90.1 L65.4 90.6 L61.0 90.6 L56.8 90.0 L52.7 88.9 L48.9 87.3 L45.5 85.2 L42.4 82.8 L39.7 80.0 L37.4 77.0 L35.6 73.8 L34.3 70.5 L33.4 67.1 L33.0 63.7 L33.0 60.3 L33.5 57.1 L34.4 54.0 L35.6 51.1 L37.2 48.4 L39.0 46.1 L41.1 44.0 L43.4 42.3 L45.9 40.9 L48.4 39.9 L51.0 39.2 L53.6 38.9 L56.2 38.9 L58.7 39.2 L61.1 39.9 L63.3 40.8 L65.3 42.0 L67.1 43.5 L68.7 45.1 L70.0 46.8 L71.1 48.7 L71.9 50.7 L72.4 52.7 L72.7 54.7 L72.6 56.6 L72.4 58.5 L71.9 60.4 L71.1 62.1 L70.2 63.6 L69.1 65.0 L67.9 66.2 L66.5 67.2 L65.1 68.0 L63.6 68.6 L62.1 69.0 L60.6 69.2 L59.0 69.2 L57.6 69.0 L56.2 68.6 L54.9 68.1 L53.7 67.4 L52.6 66.5 L51.7 65.6 L50.9 64.5 L50.3 63.4 L49.9 62.3 L49.6 61.1 L49.4 60.0 L49.4 58.8 L49.6 57.7 L49.9 56.6 L50.3 55.6 L50.8 54.7 L51.5 53.9 L52.2 53.2 L53.0 52.6 L53.8 52.1 L54.7 51.8 L55.6 51.5 L56.5 51.4 L57.4 51.4 L58.2 51.6 L59.1 51.8 L59.8 52.1 L60.5 52.5 L61.1 53.0 L61.7 53.6 L62.1 54.2 L62.5 54.8 L62.8 55.5 L63.0 56.2 L63.0 56.9 L63.0 57.5 L62.9 58.2 L62.8 58.8 L62.5 59.4 L62.2 59.9 L61.8 60.4 L61.4 60.8 L60.9 61.2 L60.4 61.4 L59.9 61.7 L59.4 61.8 L58.9 61.9 L58.4 61.8 L57.9 61.8 L57.4 61.6 L56.9 61.5 L56.5 61.2 L56.2 60.9 L55.8 60.6 L55.6 60.2 L55.4 59.9 L55.2 59.5 L55.1 59.1 L55.0 58.7 L55.1 58.3 L55.1 57.9 L55.2 57.5 L55.4 57.2 L55.5 56.9 L55.8 56.6 L56.0 56.3 L56.3 56.1"/>
+<path class="chalk faint ink-draw" d="M368.2 69.2 L370.9 66.4 L373.2 63.3 L375.0 60.0 L376.4 56.6 L377.3 53.1 L377.6 49.6 L377.6 46.1 L377.1 42.8 L376.2 39.6 L374.9 36.7 L373.3 34.0 L371.3 31.6 L369.2 29.5 L366.8 27.7 L364.3 26.4 L361.6 25.3 L359.0 24.7 L356.3 24.4 L353.6 24.4 L351.1 24.8 L348.7 25.5 L346.4 26.5 L344.3 27.7 L342.5 29.2 L340.9 30.9 L339.6 32.7 L338.5 34.6 L337.7 36.6 L337.2 38.7 L337.0 40.7 L337.0 42.7 L337.3 44.7 L337.8 46.6 L338.6 48.3 L339.5 49.9 L340.7 51.3 L341.9 52.5 L343.3 53.5 L344.8 54.3 L346.4 54.9 L347.9 55.3 L349.5 55.5 L351.0 55.5 L352.5 55.3 L354.0 54.8 L355.3 54.3 L356.5 53.5 L357.6 52.7 L358.5 51.7 L359.3 50.6 L359.9 49.5 L360.4 48.3 L360.7 47.1 L360.8 45.9 L360.8 44.7 L360.6 43.6 L360.3 42.5 L359.9 41.5 L359.3 40.6 L358.6 39.7 L357.9 39.0 L357.1 38.4 L356.2 37.9 L355.3 37.6 L354.4 37.4 L353.5 37.3 L352.6 37.3 L351.7 37.4 L350.9 37.6 L350.1 38.0 L349.4 38.4 L348.7 38.9 L348.2 39.5 L347.7 40.1 L347.4 40.8 L347.1 41.5 L346.9 42.2 L346.8 42.9 L346.8 43.6 L346.9 44.2 L347.1 44.9 L347.4 45.5 L347.7 46.0 L348.1 46.5 L348.5 46.9 L349.0 47.3 L349.5 47.6 L350.1 47.8 L350.6 47.9 L351.1 48.0 L351.7 47.9 L352.2 47.9 L352.7 47.7 L353.1 47.5 L353.5 47.3 L353.9 47.0 L354.2 46.6 L354.5 46.3 L354.7 45.9 L354.9 45.5 L355.0 45.1 L355.0 44.7 L355.0 44.3 L355.0 43.9 L354.9 43.5 L354.7 43.1 L354.5 42.8 L354.3 42.5 L354.0 42.3 L353.7 42.1 L353.4 41.9 L353.1 41.8 L352.8 41.7 L352.5 41.7 L352.2 41.7 L351.9 41.7 L351.6 41.8 L351.3 41.9 L351.1 42.1 L350.9 42.3 L350.7 42.4 L350.5 42.7 L350.4 42.9 L350.3 43.1"/>
+<path class="chalk faint ink-draw" d="M54.1 278.1 L50.5 278.6 L46.9 278.6 L43.4 278.2 L40.1 277.3 L37.0 276.1 L34.1 274.4 L31.6 272.5 L29.3 270.3 L27.4 267.8 L25.9 265.3 L24.8 262.5 L24.0 259.8 L23.6 257.0 L23.6 254.2 L24.0 251.6 L24.6 249.0 L25.6 246.6 L26.8 244.4 L28.3 242.5 L30.0 240.8 L31.9 239.3 L33.9 238.2 L35.9 237.3 L38.1 236.7 L40.2 236.4 L42.3 236.4 L44.3 236.6 L46.3 237.2 L48.1 237.9 L49.8 238.9 L51.3 240.0 L52.6 241.3 L53.7 242.7 L54.6 244.2 L55.3 245.8 L55.7 247.4 L55.9 249.1 L55.9 250.7 L55.8 252.3 L55.4 253.7 L54.8 255.1 L54.1 256.4 L53.2 257.6 L52.2 258.6 L51.1 259.4 L49.9 260.1 L48.7 260.6 L47.5 261.0 L46.2 261.1 L45.0 261.1 L43.8 261.0 L42.7 260.7 L41.6 260.3 L40.6 259.7 L39.7 259.0 L39.0 258.3 L38.3 257.4 L37.8 256.6 L37.4 255.6 L37.1 254.7 L37.0 253.7 L37.0 252.8 L37.1 251.8 L37.3 251.0 L37.7 250.2 L38.1 249.4 L38.6 248.7 L39.2 248.1 L39.8 247.6 L40.5 247.2 L41.2 246.9 L42.0 246.7 L42.7 246.6 L43.4 246.6 L44.1 246.7 L44.8 246.9 L45.4 247.2 L46.0 247.5 L46.5 247.9 L47.0 248.3 L47.3 248.8 L47.6 249.3 L47.9 249.9 L48.0 250.4 L48.1 251.0 L48.1 251.6 L48.0 252.1 L47.9 252.6 L47.7 253.1 L47.5 253.5 L47.2 253.9 L46.8 254.3 L46.4 254.6 L46.0 254.8 L45.6 255.0 L45.2 255.1 L44.8 255.1 L44.3 255.1 L43.9 255.1 L43.5 255.0 L43.2 254.8 L42.8 254.6 L42.5 254.4 L42.3 254.2 L42.0 253.9 L41.9 253.6 L41.7 253.2 L41.6 252.9 L41.6 252.6 L41.6 252.3 L41.6 251.9 L41.7 251.6 L41.8 251.4 L42.0 251.1 L42.1 250.9 L42.3 250.7 L42.6 250.5 L42.8 250.4 L43.0 250.3 L43.3 250.2 L43.5 250.2 L43.8 250.2 L44.0 250.2 L44.3 250.2"/>
+<path class="chalk ink-draw" d="M180 82 L180 100 M176 96 L180 100 L184 96"/>
+<path class="chalk ink-draw" d="M240 82 L240 100 M236 96 L240 100 L244 96"/>
+<path class="chalk ink-draw" d="M180 218 L180 200 M184 204 L180 200 L176 204"/>
+<path class="chalk ink-draw" d="M240 218 L240 200 M244 204 L240 200 L236 204"/>
+<path class="chalk ink-draw" d="M52 150 L70 150 M66 146 L70 150 L66 154"/>
+<path class="hatch" fill-rule="evenodd" d="M300 108 H112 A42 42 0 0 0 112 192 H300 Z M300 116 H112 A34 34 0 0 0 112 184 H300 Z"/>
+<path class="sk ink-draw" d="M300 108 H112 A42 42 0 0 0 112 192 H300 Z"/><path class="sk ink-draw" d="M300 116 H112 A34 34 0 0 0 112 184 H300 Z"/>
+<path class="hatch" d="M300 100 H314 V200 H300 Z"/><path class="sk ink-draw" d="M300 100 H314 V200 H300 Z"/>
+<path class="sk-thin" d="M296 104 H318"/>
+<path class="sk-thin" d="M296 196 H318"/>
+<circle class="sk-thin" cx="300" cy="112" r="2.2"/><circle class="sk-thin" cx="300" cy="188" r="2.2"/>
+<path class="sk ink-draw" d="M314 128 H332 V140 H314 M314 160 H332 V172 H314"/>
+<path class="sk ink-draw" d="M332 134 C352 134 356 112 372 104 M332 166 C356 166 360 196 380 206"/>
+<path class="sk-thin ink-draw" d="M150 132 H292 V168 H150 Z M150 144 H292 M150 156 H292"/>
+<rect class="sk-thin" x="170" y="136" width="12" height="5"/>
+<rect class="sk-thin" x="206" y="148" width="12" height="5"/>
+<rect class="sk-thin" x="240" y="136" width="12" height="5"/>
+<rect class="sk-thin" x="262" y="160" width="12" height="5"/>
+<rect class="sk-thin" x="190" y="160" width="12" height="5"/>
+<path class="sk-thin" d="M150.0 111.0 L162.0 44.0 H236.0"/><circle class="dot" cx="150.0" cy="111.0" r="1.6"/>
+<text class="note" x="166.0" y="38.0" text-anchor="start">titanium housing</text>
+<path class="sk-thin" d="M300.0 188.0 L262.0 234.0 H214.0"/><circle class="dot" cx="300.0" cy="188.0" r="1.6"/>
+<text class="note" x="212.0" y="238.0" text-anchor="end">O-ring seal</text>
+<path class="sk-thin" d="M332.0 168.0 L344.0 236.0"/><circle class="dot" cx="332.0" cy="168.0" r="1.6"/>
+<text class="note" x="304.0" y="252.0" text-anchor="start">penetrators</text>
+<text class="note chalk-text" x="70.0" y="290.0" text-anchor="start">rated 6,000 m  ≈ 60 MPa</text>
+</g></svg></div>
+            <figcaption><span class="plate-num">Tav. I</span><span>Pressure housing, section view</span></figcaption>
+            <span class="marginalia" aria-hidden="true">ogni macchina comincia con un disegno</span>
+          </figure>
+          <div class="plate-body" data-reveal>
+            <div class="plate-meta"><span class="eyebrow">Folio 01</span><span class="stamp">Day job</span></div>
+            <h3>Robotics for the deep ocean</h3>
+            <p>Most of my professional work lives on the sea floor. I design electro-mechanical systems rated to 6,000 meters, where seawater pushes back at roughly 60 MPa (about 8,700 psi). That means titanium pressure housings, oil-filled pressure compensators, cathodic protection against corrosion, sealed electronics packaging, and actuators that keep working after months in the dark.</p>
+            <dl class="specs">
+            <dt>Depth</dt><dd>6,000 m rated</dd>
+            <dt>Materials</dt><dd>Titanium, 316 stainless, deep-rated polymers</dd>
+            <dt>Analysis</dt><dd>ANSYS FEA, buckling, thermal</dd>
+            <dt>Qualification</dt><dd>MIL-STD-810G</dd>
+            </dl>
             
+          </div>
+        </article>
+        <article class="plate" id="cnc">
+          <figure class="plate-figure" data-reveal>
+            <div class="plate-frame"><svg class="sketch" viewBox="0 0 400 300" role="img" aria-labelledby="cnc-t cnc-d"><title id="cnc-t">Sketch of an end mill cutting a pocket with a trochoidal toolpath</title><desc id="cnc-d">An isometric aluminum block with a rectangular pocket. A carbide end mill above it and a looping red chalk trochoidal toolpath inside the pocket.</desc><g class="rough"><path class="sk ink-draw" d="M178.3 71.5 325.6 156.5 221.7 216.5 74.4 131.5 Z"/>
+<path class="sk ink-draw" d="M74.4 131.5 74.4 177.5 221.7 262.5 325.6 202.5 325.6 156.5"/>
+<path class="sk-thin" d="M221.7 216.5 221.7 262.5"/>
+<path class="hatch light" d="M325.6 156.5 221.7 216.5 221.7 262.5 325.6 202.5 Z"/>
+<path class="sk ink-draw" d="M183.5 98.5 278.8 153.5 216.5 189.5 121.2 134.5 Z"/>
+<path class="sk-thin ink-draw" d="M121.2 148.5 216.5 203.5 278.8 167.5 M121.2 134.5 121.2 148.5 M216.5 189.5 216.5 203.5 M278.8 153.5 278.8 167.5"/>
+<path class="chalk toolpath" d="M174.0 143.0 172.8 143.8 171.5 144.6 170.2 145.3 168.8 146.0 167.5 146.7 166.1 147.3 164.7 147.9 163.4 148.5 162.0 149.0 160.7 149.5 159.3 150.0 158.0 150.3 156.8 150.7 155.5 151.0 154.3 151.2 153.2 151.4 152.1 151.5 151.0 151.6 150.0 151.6 149.1 151.6 148.2 151.5 147.4 151.4 146.7 151.2 146.1 151.0 145.5 150.7 145.0 150.4 144.6 150.0 144.3 149.6 144.1 149.2 144.0 148.7 143.9 148.1 144.0 147.6 144.1 147.0 144.4 146.3 144.7 145.7 145.1 145.0 145.6 144.2 146.2 143.5 146.9 142.8 147.6 142.0 148.5 141.2 149.4 140.4 150.3 139.6 151.4 138.8 152.5 138.1 153.7 137.3 154.9 136.5 156.2 135.7 157.5 135.0 158.9 134.3 160.3 133.6 161.8 132.9 163.2 132.2 164.7 131.6 166.2 131.0 167.8 130.5 169.3 130.0 170.8 129.5 172.3 129.1 173.8 128.7 175.3 128.3 176.8 128.0 178.2 127.8 179.6 127.6 181.0 127.4 182.3 127.3 183.6 127.3 184.8 127.3 185.9 127.4 187.0 127.5 188.0 127.6 189.0 127.9 189.9 128.1 190.7 128.4 191.4 128.8 192.0 129.2 192.6 129.7 193.0 130.2 193.4 130.7 193.7 131.3 193.9 132.0 194.0 132.6 194.0 133.3 193.9 134.1 193.8 134.8 193.5 135.6 193.2 136.4 192.7 137.2 192.2 138.1 191.6 138.9 190.9 139.8 190.2 140.7 189.4 141.6 188.5 142.4 187.5 143.3 186.5 144.2 185.4 145.1 184.3 145.9 183.1 146.7 181.9 147.6 180.7 148.4 179.4 149.1 178.1 149.9 176.7 150.6 175.4 151.3 174.0 151.9 172.6 152.5 171.3 153.1 169.9 153.6 168.6 154.1 167.2 154.5 165.9 154.9 164.7 155.2 163.4 155.5 162.2 155.8 161.1 155.9 159.9 156.1 158.9 156.2 157.9 156.2 157.0 156.2 156.1 156.1 155.3 156.0 154.6 155.8 154.0 155.6 153.4 155.3 152.9 155.0 152.5 154.6 152.2 154.2 152.0 153.7 151.9 153.2 151.8 152.7 151.9 152.1 152.0 151.5 152.3 150.9 152.6 150.2 153.0 149.5 153.5 148.8 154.1 148.1 154.8 147.3 155.5 146.5 156.3 145.8 157.3 145.0 158.2 144.2 159.3 143.4 160.4 142.6 161.6 141.8 162.8 141.1 164.1 140.3 165.4 139.6 166.8 138.8 168.2 138.1 169.7 137.5 171.1 136.8 172.6 136.2 174.1 135.6 175.7 135.0 177.2 134.5 178.7 134.0 180.2 133.6 181.7 133.2 183.2 132.9 184.7 132.6 186.1 132.3 187.5 132.1 188.9 132.0 190.2 131.9 191.4 131.9 192.7 131.9 193.8 131.9 194.9 132.0 195.9 132.2 196.9 132.4 197.7 132.7 198.5 133.0 199.3 133.4 199.9 133.8 200.4 134.2 200.9 134.8 201.3 135.3 201.6 135.9 201.8 136.5 201.9 137.2 201.9 137.9 201.8 138.6 201.6 139.4 201.4 140.2 201.0 141.0 200.6 141.8 200.1 142.6 199.5 143.5 198.8 144.4 198.1 145.2 197.3 146.1 196.4 147.0 195.4 147.9 194.4 148.7 193.3 149.6 192.2 150.5 191.0 151.3 189.8 152.1 188.5 152.9 187.3 153.7 185.9 154.4 184.6 155.1 183.3 155.8 181.9 156.5 180.5 157.1 179.2 157.6 177.8 158.1 176.5 158.6 175.1 159.1 173.8 159.5 172.5 159.8 171.3 160.1 170.1 160.3 168.9 160.5 167.8 160.6 166.8 160.7 165.8 160.8 164.9 160.7 164.0 160.7 163.2 160.5 162.5 160.4 161.8 160.1 161.3 159.8 160.8 159.5 160.4 159.2 160.1 158.7 159.9 158.3 159.8 157.8 159.7 157.2 159.8 156.7 159.9 156.1 160.2 155.4 160.5 154.8 160.9 154.1 161.4 153.4 162.0 152.6 162.7 151.9 163.4 151.1 164.2 150.3 165.1 149.5 166.1 148.7 167.2 148.0 168.3 147.2 169.5 146.4 170.7 145.6 172.0 144.9 173.3 144.1 174.7 143.4 176.1 142.7 177.6 142.0 179.0 141.4 180.5 140.7 182.0 140.1 183.6 139.6 185.1 139.1 186.6 138.6 188.1 138.2 189.6 137.8 191.1 137.4 192.6 137.1 194.0 136.9 195.4 136.7 196.8 136.6 198.1 136.5 199.3 136.4 200.5 136.4 201.7 136.5 202.8 136.6 203.8 136.8 204.8 137.0 205.6 137.2 206.4 137.6 207.1 137.9 207.8 138.3 208.3 138.8 208.8 139.3 209.2 139.9 209.5 140.4 209.7 141.1 209.8 141.7 209.8 142.4 209.7 143.2 209.5 143.9 209.3 144.7 208.9 145.5 208.5 146.3 208.0 147.2 207.4 148.0 206.7 148.9 206.0 149.8 205.2 150.7 204.3 151.6 203.3 152.4 202.3 153.3 201.2 154.2 200.1 155.0 198.9 155.9 197.7 156.7 196.4 157.5 195.1 158.2 193.8 159.0 192.5 159.7 191.1 160.4 189.8 161.0 188.4 161.6 187.0 162.2 185.7 162.7 184.3 163.2 183.0 163.6 181.7 164.0 180.4 164.3 179.2 164.6 178.0 164.9 176.8 165.1 175.7 165.2 174.7 165.3 173.7 165.3 172.8 165.3 171.9 165.2 171.1 165.1 170.4 164.9 169.7 164.7 169.2 164.4 168.7 164.1 168.3 163.7 168.0 163.3 167.8 162.8 167.7 162.3 167.6 161.8 167.7 161.2 167.8 160.6 168.0 160.0 168.4 159.3 168.8 158.6 169.3 157.9 169.9 157.2 170.5 156.4 171.3 155.7 172.1 154.9 173.0 154.1 174.0 153.3 175.1 152.5 176.2 151.7 177.4 150.9 178.6 150.2 179.9 149.4 181.2 148.7 182.6 147.9 184.0 147.2 185.4 146.6 186.9 145.9 188.4 145.3 189.9 144.7 191.4 144.1 193.0 143.6 194.5 143.2 196.0 142.7 197.5 142.3 199.0 142.0 200.5 141.7 201.9 141.5 203.3 141.3 204.6 141.1 206.0 141.0 207.2 141.0 208.4 141.0 209.6 141.0 210.7 141.1 211.7 141.3 212.6 141.5 213.5 141.8 214.3 142.1 215.0 142.5 215.7 142.9 216.2 143.4 216.7 143.9 217.1 144.4 217.4 145.0 217.5 145.6 217.7 146.3 217.7 147.0 217.6 147.7 217.4 148.5 217.2 149.3 216.8 150.1 216.4 150.9 215.9 151.7 215.3 152.6 214.6 153.5 213.9 154.3 213.0 155.2 212.2 156.1 211.2 157.0 210.2 157.9 209.1 158.7 208.0 159.6 206.8 160.4 205.6 161.2 204.3 162.0 203.0 162.8 201.7 163.5 200.4 164.2 199.0 164.9 197.7 165.6 196.3 166.2 194.9 166.7 193.6 167.3 192.2 167.7 190.9 168.2 189.6 168.6 188.3 168.9 187.1 169.2 185.9 169.4 184.7 169.6 183.6 169.7 182.6 169.8 181.6 169.9 180.6 169.8 179.8 169.8 179.0 169.6 178.3 169.5 177.6 169.2 177.1 169.0 176.6 168.6 176.2 168.3 175.9 167.9 175.7 167.4 175.5 166.9 175.5 166.4 175.6 165.8 175.7 165.2 175.9 164.5 176.3 163.9 176.7 163.2 177.2 162.5 177.8 161.7 178.4 161.0 179.2 160.2 180.0 159.4 180.9 158.6 181.9 157.9 183.0 157.1 184.1 156.3 185.2 155.5 186.5 154.7 187.8 154.0 189.1 153.2 190.5 152.5 191.9 151.8 193.3 151.1 194.8 150.5 196.3 149.8 197.8 149.3 199.3 148.7 200.9 148.2 202.4 147.7 203.9 147.3 205.4 146.9 206.9 146.6 208.3 146.3 209.8 146.0 211.2 145.8 212.5 145.7 213.9 145.6 215.1 145.5 216.3 145.5 217.5 145.6 218.6 145.7 219.6 145.9 220.5 146.1 221.4 146.4 222.2 146.7 222.9 147.0 223.6 147.5 224.1 147.9 224.6 148.4 225.0 149.0 225.2 149.6 225.4 150.2 225.5 150.9 225.6 151.5 225.5 152.3 225.3 153.0 225.1 153.8 224.7 154.6 224.3 155.5 223.8 156.3 223.2 157.2 222.5 158.0 221.8 158.9 220.9 159.8 220.0 160.7 219.1 161.5 218.1 162.4 217.0 163.3 215.9 164.1 214.7 165.0 213.5 165.8 212.2 166.6 210.9 167.3 209.6 168.1 208.3 168.8 206.9 169.5 205.6 170.1 204.2 170.7 202.8 171.3 201.5 171.8 200.1 172.3 198.8 172.7 197.5 173.1 196.2 173.5 195.0 173.7 193.8 174.0 192.6 174.2 191.5 174.3 190.5 174.4 189.5 174.4 188.5 174.4 187.7 174.3 186.9 174.2 186.2 174.0 185.5 173.8 185.0 173.5 184.5 173.2 184.1 172.8 183.8 172.4 183.6 172.0 183.4 171.5 183.4 170.9 183.5 170.3 183.6 169.7 183.8 169.1 184.2 168.4 184.6 167.7 185.1 167.0 185.7 166.3 186.3 165.5 187.1 164.8 187.9 164.0 188.8 163.2 189.8 162.4 190.8 161.6 192.0 160.8 193.1 160.1 194.4 159.3 195.7 158.5 197.0 157.8 198.4 157.1 199.8 156.4 201.2 155.7 202.7 155.0 204.2 154.4 205.7 153.8 207.2 153.3 208.7 152.7 210.3 152.3 211.8 151.8 213.3 151.4 214.8 151.1 216.2 150.8 217.7 150.6 219.1 150.4 220.4 150.2 221.7 150.1 223.0 150.1 224.2 150.1 225.4 150.1 226.5 150.3 227.5 150.4 228.4 150.6 229.3 150.9 230.1 151.2 230.8 151.6 231.5 152.0 232.0 152.5 232.5 153.0 232.8 153.5 233.1 154.1 233.3 154.7 233.4 155.4 233.4 156.1 233.4 156.8 233.2 157.6 233.0 158.4 232.6 159.2 232.2 160.0 231.7 160.9 231.1 161.7 230.4 162.6 229.6 163.5 228.8 164.3 227.9 165.2 227.0 166.1 226.0 167.0 224.9 167.8 223.8 168.7 222.6 169.5 221.4 170.3 220.1 171.1 218.8 171.9 217.5 172.6 216.2 173.4 214.8 174.0 213.5 174.7 212.1 175.3 210.7 175.8 209.4 176.4 208.0 176.9 206.7 177.3 205.4 177.7 204.1 178.0 202.9 178.3 201.7 178.5 200.5 178.7 199.4 178.9 198.3 178.9 197.4 179.0 196.4 179.0 195.6 178.9 194.8 178.8 194.1 178.6 193.4 178.3 192.9 178.1 192.4 177.7 192.0 177.4 191.7 177.0 191.5 176.5 191.3 176.0 191.3 175.5 191.3 174.9 191.5 174.3 191.7 173.7 192.0 173.0 192.5 172.3 193.0 171.6 193.5 170.8 194.2 170.1 195.0 169.3 195.8 168.5 196.7 167.8 197.7 167.0 198.7 166.2 199.9 165.4 201.0 164.6 202.3 163.8 203.5 163.1 204.9 162.3 206.3 161.6 207.7 160.9 209.1 160.2 210.6 159.6 212.1 159.0 213.6 158.4 215.1 157.8 216.6 157.3 218.2 156.8 219.7 156.4 221.2 156.0 222.7 155.7 224.1 155.4 225.6 155.1 227.0 154.9 228.3 154.8 229.6 154.7 230.9 154.6 232.1 154.6 233.3 154.7 234.3 154.8 235.4 155.0 236.3 155.2 237.2 155.5 238.0 155.8 238.7 156.1 239.3 156.6 239.9 157.0 240.4 157.5 240.7 158.1 241.0 158.7 241.2 159.3 241.3 160.0 241.3 160.7 241.3 161.4 241.1 162.1 240.8 162.9 240.5 163.7 240.1 164.6 239.6 165.4 239.0 166.3 238.3 167.1 237.5 168.0 236.7 168.9 235.8 169.8 234.9 170.7 233.8 171.5 232.8 172.4 231.6 173.2 230.5 174.1 229.3 174.9 228.0 175.7 226.7 176.5 225.4 177.2 224.1 177.9 222.7 178.6 221.3 179.2 220.0 179.8 218.6 180.4 217.2 180.9 215.9 181.4 214.6 181.8 213.3 182.2 212.0 182.6 210.8 182.9 209.6 183.1 208.4 183.3 207.3 183.4 206.2 183.5 205.2 183.5 204.3 183.5 203.5 183.4 202.7 183.3 201.9 183.1 201.3 182.9 200.7 182.6 200.3 182.3 199.9 181.9 199.6 181.5 199.3 181.1 199.2 180.6 199.2 180.0 199.2 179.5 199.4 178.8 199.6 178.2 199.9 177.5 200.3 176.8 200.8 176.1 201.4 175.4 202.1 174.6 202.9 173.9 203.7 173.1 204.6 172.3 205.6 171.5 206.6 170.7 207.7 169.9 208.9 169.2 210.2 168.4 211.4 167.6 212.8 166.9 214.1 166.2 215.6 165.5 217.0 164.8 218.5 164.1 220.0 163.5 221.5 162.9 223.0 162.4 224.5 161.9 226.1 161.4 227.6 160.9 229.1 160.6 230.6 160.2 232.0 159.9 233.5 159.7 234.9 159.5 236.2 159.3 237.5 159.2 238.8 159.2 240.0 159.2 241.1 159.3 242.2 159.4 243.3 159.5 244.2 159.8 245.1 160.0 245.9 160.3 246.6 160.7 247.2 161.1 247.8 161.6 248.3 162.1 248.6 162.6 248.9 163.2 249.1 163.9 249.2 164.5 249.2 165.2 249.2 165.9 249.0 166.7 248.7 167.5 248.4 168.3 248.0 169.1 247.4 170.0 246.9 170.8 246.2 171.7 245.4 172.6 244.6 173.5 243.7 174.3 242.8 175.2 241.7 176.1 240.7 176.9 239.5 177.8 238.4 178.6 237.1 179.4 235.9 180.2 234.6 181.0 233.3 181.8 231.9 182.5 230.6 183.1 229.2 183.8 227.9 184.4 226.5 185.0 225.1 185.5 223.8 186.0 222.5 186.4 221.2 186.8 219.9 187.1 218.6 187.4 217.4 187.6 216.3 187.8 215.2 188.0 214.1 188.1 213.1 188.1 212.2 188.1 211.3 188.0 210.6 187.9 209.8 187.7 209.2 187.5 208.6 187.2 208.2 186.9 207.8 186.5 207.5 186.1 207.2 185.6 207.1 185.1 207.1 184.6 207.1 184.0 207.3 183.4 207.5 182.8 207.8 182.1 208.2 181.4 208.7 180.7 209.3 179.9 210.0 179.2 210.7 178.4 211.6 177.7 212.5 176.9 213.5 176.1 214.5 175.3 215.6 174.5 216.8 173.7 218.0 173.0 219.3 172.2 220.7 171.4 222.0 170.7 223.4 170.0 224.9 169.3 226.4 168.7 227.9 168.1 229.4 167.5 230.9 166.9 232.4 166.4 233.9 165.9 235.5 165.5 237.0 165.1 238.4 164.8 239.9 164.5 241.3 164.2 242.7 164.0 244.1 163.9 245.4 163.8 246.7 163.7 247.9 163.8 249.0 163.8 250.1 163.9 251.1 164.1 252.1 164.3 253.0 164.6 253.8 164.9 254.5 165.3 255.1 165.7 255.7 166.1 256.1 166.6 256.5 167.2 256.8 167.8 257.0 168.4 257.1 169.1 257.1 169.8 257.0 170.5 256.9 171.3 256.6 172.0 256.3 172.9 255.9 173.7 255.3 174.5 254.7 175.4 254.1 176.3 253.3 177.1 252.5 178.0 251.6 178.9 250.6 179.8 249.6 180.6 248.6 181.5 247.4 182.3 246.3 183.2"/>
+<path class="sk ink-draw" d="M228.5 176.5 V120.5 M242.5 176.5 V120.5 M228.5 176.5 Q235.5 182.5 242.5 176.5"/>
+<path class="sk-thin" d="M228.5 172.5 Q235.5 163.5 242.5 160.5"/>
+<path class="sk-thin" d="M228.5 161.5 Q235.5 152.5 242.5 149.5"/>
+<path class="sk-thin" d="M228.5 150.5 Q235.5 141.5 242.5 138.5"/>
+<path class="sk-thin" d="M228.5 139.5 Q235.5 130.5 242.5 127.5"/>
+<path class="sk-thin" d="M228.5 128.5 Q235.5 119.5 242.5 116.5"/>
+<path class="sk ink-draw" d="M228.5 120.5 H242.5 M229.5 120.5 V82.5 M241.5 120.5 V82.5"/>
+<path class="sk ink-draw" d="M217.5 82.5 H253.5 L249.5 60.5 H221.5 Z"/>
+<path class="hatch" d="M217.5 82.5 H253.5 L249.5 60.5 H221.5 Z"/>
+<path class="sk-thin" d="M235.5 52.5 V30.5" stroke-dasharray="6 3 2 3"/>
+<path class="chalk ink-draw" d="M211.5 104.5 A26 8 0 1 0 257.5 98.5 l-2 -6 M257.5 98.5 l-7 2"/>
+<path class="sk-thin" d="M243.5 142.5 L265.5 66.5 H275.5"/><circle class="dot" cx="243.5" cy="142.5" r="1.6"/>
+<text class="note" x="269.5" y="60.5" text-anchor="start">Ø6 carbide, 3 flute</text>
+<path class="sk-thin" d="M178.3 151.5 L138.3 215.5 H106.3"/><circle class="dot" cx="178.3" cy="151.5" r="1.6"/>
+<text class="note" x="134.3" y="231.5" text-anchor="end">trochoidal pass</text>
+<path class="sk-thin" d="M248.8 226.1 L282.8 266.1 H312.8"/><circle class="dot" cx="248.8" cy="226.1" r="1.6"/>
+<text class="note" x="242.8" y="282.1" text-anchor="start">6061-T6 stock</text>
+<text class="note chalk-text" x="18.0" y="30.0" text-anchor="start">Fusion 360 CAM → G-code → X1</text>
+</g></svg></div>
+            <figcaption><span class="plate-num">Tav. II</span><span>Trochoidal pass in a 6061 block</span></figcaption>
+            
+          </figure>
+          <div class="plate-body" data-reveal>
+            <div class="plate-meta"><span class="eyebrow">Folio 02</span><span class="stamp">Shop in progress</span></div>
+            <h3>CNC toolpaths and machining</h3>
+            <p>I'm building a home machine shop around a ToolDance X1 desktop CNC mill, housed in a removable acoustic, vibration-isolating, weatherproof enclosure on my apartment balcony. Parts start in Fusion 360, where I plan adaptive and trochoidal toolpaths and dial in feeds and speeds for aluminum, plastics, wood and the occasional titanium or steel part, then post G-code to the machine.</p><p>The constraint I design around: a renter with neighbors on every side. No drilling, nothing permanent, and quiet enough for daytime cutting.</p>
+            <dl class="specs">
+            <dt>Machine</dt><dd>ToolDance X1 desktop mill</dd>
+            <dt>CAM</dt><dd>Fusion 360</dd>
+            <dt>Materials</dt><dd>Aluminum, plastics, wood, some Ti and steel</dd>
+            <dt>Enclosure</dt><dd>Removable, acoustic, weatherproof</dd>
+            </dl>
+            
+          </div>
+        </article>
+        <article class="plate" id="arm">
+          <figure class="plate-figure" data-reveal>
+            <div class="plate-frame"><svg class="sketch" viewBox="0 0 400 300" role="img" aria-labelledby="arm-t arm-d"><title id="arm-t">Sketch of a six-axis robotic arm loading a CNC vise</title><desc id="arm-d">A six-axis robot arm with labeled joints holding an aluminum block, reaching toward a vise inside a CNC enclosure. A dashed arc shows about 610 millimeter reach and a note gives the 2.3 kilogram payload.</desc><g class="rough"><path class="chalk faint ink-draw" stroke-dasharray="7 5" d="M134.6 -4.5 A205 205 0 0 1 287.0 259.3"/>
+<path class="sk-thin" d="M20 272 H392"/>
+<path class="sk-thin faint" d="M26 272 l-8 10"/>
+<path class="sk-thin faint" d="M38 272 l-8 10"/>
+<path class="sk-thin faint" d="M50 272 l-8 10"/>
+<path class="sk-thin faint" d="M62 272 l-8 10"/>
+<path class="sk-thin faint" d="M74 272 l-8 10"/>
+<path class="sk-thin faint" d="M86 272 l-8 10"/>
+<path class="sk-thin faint" d="M98 272 l-8 10"/>
+<path class="sk-thin faint" d="M110 272 l-8 10"/>
+<path class="sk-thin faint" d="M122 272 l-8 10"/>
+<path class="sk-thin faint" d="M134 272 l-8 10"/>
+<path class="sk-thin faint" d="M146 272 l-8 10"/>
+<path class="sk-thin faint" d="M158 272 l-8 10"/>
+<path class="sk-thin faint" d="M170 272 l-8 10"/>
+<path class="sk-thin faint" d="M182 272 l-8 10"/>
+<path class="sk-thin faint" d="M194 272 l-8 10"/>
+<path class="sk-thin faint" d="M206 272 l-8 10"/>
+<path class="sk-thin faint" d="M218 272 l-8 10"/>
+<path class="sk-thin faint" d="M230 272 l-8 10"/>
+<path class="sk-thin faint" d="M242 272 l-8 10"/>
+<path class="sk-thin faint" d="M254 272 l-8 10"/>
+<path class="sk-thin faint" d="M266 272 l-8 10"/>
+<path class="sk-thin faint" d="M278 272 l-8 10"/>
+<path class="sk-thin faint" d="M290 272 l-8 10"/>
+<path class="sk-thin faint" d="M302 272 l-8 10"/>
+<path class="sk-thin faint" d="M314 272 l-8 10"/>
+<path class="sk-thin faint" d="M326 272 l-8 10"/>
+<path class="sk-thin faint" d="M338 272 l-8 10"/>
+<path class="sk-thin faint" d="M350 272 l-8 10"/>
+<path class="sk-thin faint" d="M362 272 l-8 10"/>
+<path class="sk-thin faint" d="M374 272 l-8 10"/>
+<path class="sk-thin faint" d="M386 272 l-8 10"/>
+<path class="sk ink-draw" d="M58 272 L66 250 H118 L126 272 Z"/><path class="hatch light" d="M58 272 L66 250 H118 L126 272 Z"/>
+<path class="sk ink-draw" d="M74 250 V214 H110 V250"/>
+<path class="sk ink-draw" d="M102.6 206.6 L186.6 122.6 A15 15 0 0 0 165.4 101.4 L81.4 185.4 A15 15 0 0 0 102.6 206.6 Z"/>
+<path class="sk ink-draw" d="M174.0 122.8 L280.0 142.8 A11 11 0 0 0 284.0 121.2 L178.0 101.2 A11 11 0 0 0 174.0 122.8 Z"/>
+<path class="sk ink-draw" d="M274.2 133.7 L280.2 161.7 A8 8 0 0 0 295.8 158.3 L289.8 130.3 A8 8 0 0 0 274.2 133.7 Z"/>
+<circle class="sk ink-draw" cx="92" cy="196" r="20"/><circle class="sk-thin" cx="92" cy="196" r="11.0"/>
+<circle class="sk-thin" cx="107.6" cy="196.0" r="1.4"/>
+<circle class="sk-thin" cx="99.8" cy="209.5" r="1.4"/>
+<circle class="sk-thin" cx="84.2" cy="209.5" r="1.4"/>
+<circle class="sk-thin" cx="76.4" cy="196.0" r="1.4"/>
+<circle class="sk-thin" cx="84.2" cy="182.5" r="1.4"/>
+<circle class="sk-thin" cx="99.8" cy="182.5" r="1.4"/>
+<text class="note small" x="58.0" y="182.0" text-anchor="start">J2</text>
+<circle class="sk ink-draw" cx="176" cy="112" r="17"/><circle class="sk-thin" cx="176" cy="112" r="9.4"/>
+<circle class="sk-thin" cx="189.3" cy="112.0" r="1.4"/>
+<circle class="sk-thin" cx="182.6" cy="123.5" r="1.4"/>
+<circle class="sk-thin" cx="169.4" cy="123.5" r="1.4"/>
+<circle class="sk-thin" cx="162.7" cy="112.0" r="1.4"/>
+<circle class="sk-thin" cx="169.4" cy="100.5" r="1.4"/>
+<circle class="sk-thin" cx="182.6" cy="100.5" r="1.4"/>
+<text class="note small" x="166.0" y="86.0" text-anchor="start">J3</text>
+<circle class="sk ink-draw" cx="282" cy="132" r="13"/><circle class="sk-thin" cx="282" cy="132" r="7.2"/>
+<circle class="sk-thin" cx="292.1" cy="132.0" r="1.4"/>
+<circle class="sk-thin" cx="287.1" cy="140.8" r="1.4"/>
+<circle class="sk-thin" cx="276.9" cy="140.8" r="1.4"/>
+<circle class="sk-thin" cx="271.9" cy="132.0" r="1.4"/>
+<circle class="sk-thin" cx="276.9" cy="123.2" r="1.4"/>
+<circle class="sk-thin" cx="287.1" cy="123.2" r="1.4"/>
+<text class="note small" x="272.0" y="110.0" text-anchor="start">J4–J5</text>
+<text class="note small" x="114.0" y="240.0" text-anchor="start">J1</text>
+<path class="sk ink-draw" d="M276 160 H300 M278 160 V182 M298 160 V182"/>
+<path class="hatch" d="M270 182 H306 V206 H270 Z"/><path class="sk ink-draw" d="M270 182 H306 V206 H270 Z"/>
+<path class="sk-thin ink-draw" d="M300 140 h12 v9 h-12 z M312 144.5 h5"/>
+<path class="sk ink-draw" d="M330 272 V60 H392 M330 60 L346 48 H392"/>
+<path class="sk-thin" d="M340 272 V110 H392"/>
+<path class="sk ink-draw" d="M342 224 H392 M342 224 V238 H392"/><path class="hatch light" d="M342 224 H392 V238 H342 Z"/>
+<path class="sk-thin ink-draw" d="M352 224 V204 H362 V224 M380 224 V204 H390"/>
+<path class="chalk ink-draw" d="M308 194 C330 190 352 196 368 204 M362 198 l6 6 l-8 2"/>
+<text class="note chalk-text" x="150.0" y="34.0" text-anchor="start">reach ≈ 610 mm (2 ft)</text>
+<path class="sk-thin" d="M276.0 206.0 L262.0 226.0 H252.0"/><circle class="dot" cx="276.0" cy="206.0" r="1.6"/>
+<text class="note small" x="250.0" y="230.0" text-anchor="end">≈ 2.3 kg (5 lb) block</text>
+<path class="sk-thin" d="M108.0 246.0 L134.0 262.0"/><circle class="dot" cx="108.0" cy="246.0" r="1.6"/>
+<text class="note small" x="138.0" y="266.0" text-anchor="start">Jetson Orin Nano brain</text>
+<path class="sk-thin" d="M312.0 144.0 L322.0 92.0"/><circle class="dot" cx="312.0" cy="144.0" r="1.6"/>
+<text class="note small" x="316.0" y="86.0" text-anchor="start">camera</text>
+<text class="note small" x="348.0" y="42.0" text-anchor="start">X1 + vise</text>
+</g></svg></div>
+            <figcaption><span class="plate-num">Tav. III</span><span>Six-axis arm loading the X1 vise</span></figcaption>
+            
+          </figure>
+          <div class="plate-body" data-reveal>
+            <div class="plate-meta"><span class="eyebrow">Folio 03</span><span class="stamp">Building</span></div>
+            <h3>A robot arm that runs the CNC</h3>
+            <p>The goal is to queue up jobs and let the shop run itself. A six-axis arm on a Jetson Orin Nano, mounted inside the machine enclosure, picks a roughly 5 lb aluminum block, places it in the vise about 2 ft from its base, clamps it, and pulls the finished part when the job ends.</p><p>A copy of each Fusion 360 job is analyzed on my PC or in the cloud to decide which stock to grab, how to fixture it, and when the part is done. Afterwards the arm runs the next job in the queue or goes to sleep. The structural parts and gearboxes get machined on the X1 itself, so the shop builds its own robot.</p>
+            <dl class="specs">
+            <dt>Axes</dt><dd>6</dd>
+            <dt>Compute</dt><dd>Jetson Orin Nano, Wi-Fi to cloud planner</dd>
+            <dt>Payload</dt><dd>≈ 2.3 kg (5 lb) at ≈ 610 mm</dd>
+            <dt>Version 1</dt><dd>3-axis, single-setup jobs; 4 and 5-axis next</dd>
+            </dl>
+            
+          </div>
+        </article>
+        <article class="plate" id="garden">
+          <figure class="plate-figure" data-reveal>
+            <div class="plate-frame"><svg class="sketch" viewBox="0 0 400 300" role="img" aria-labelledby="garden-t garden-d"><title id="garden-t">Sketch of an automated balcony garden</title><desc id="garden-d">Two planter boxes of leafy plants on a balcony with a red chalk drip line and emitters, a water reservoir with a 12 volt pump, soil moisture probes, and a small tank-tread rover with a camera mast.</desc><g class="rough"><path class="sk ink-draw" d="M14 70 H390 M14 78 H390"/>
+<path class="sk-thin faint" d="M24 78 V272"/>
+<path class="sk-thin faint" d="M46 78 V272"/>
+<path class="sk-thin faint" d="M68 78 V272"/>
+<path class="sk-thin faint" d="M90 78 V272"/>
+<path class="sk-thin faint" d="M112 78 V272"/>
+<path class="sk-thin faint" d="M134 78 V272"/>
+<path class="sk-thin faint" d="M156 78 V272"/>
+<path class="sk-thin faint" d="M178 78 V272"/>
+<path class="sk-thin faint" d="M200 78 V272"/>
+<path class="sk-thin faint" d="M222 78 V272"/>
+<path class="sk-thin faint" d="M244 78 V272"/>
+<path class="sk-thin faint" d="M266 78 V272"/>
+<path class="sk-thin faint" d="M288 78 V272"/>
+<path class="sk-thin faint" d="M310 78 V272"/>
+<path class="sk-thin faint" d="M332 78 V272"/>
+<path class="sk-thin faint" d="M354 78 V272"/>
+<path class="sk-thin faint" d="M376 78 V272"/>
+<path class="sk-thin" d="M14 272 H390"/>
+<path class="sk ink-draw" d="M40 196 H180 L172 236 H48 Z"/>
+<path class="hatch light" d="M40 196 H180 L172 236 H48 Z"/>
+<path class="sk-thin" d="M44 204 Q110.0 199 176 204"/>
+<path class="sk ink-draw" d="M210 150 H360 L352 190 H218 Z"/>
+<path class="hatch light" d="M210 150 H360 L352 190 H218 Z"/>
+<path class="sk-thin" d="M214 158 Q285.0 153 356 158"/>
+<path class="sk-thin ink-draw" d="M200 190 H372 M210 190 V272 M362 190 V272"/>
+<path class="sk ink-draw" d="M62 202 C58 179.6 67 162.8 63 146"/>
+<path class="sk ink-draw" d="M60.0 188.0 Q58.4 180.8 51.1 180.0 Q52.7 187.2 60.0 188.0"/><path class="sk-thin" d="M60.0 188.0 L52.4 181.2 M57.3 185.6 l-0.1 -2.2 M57.3 185.6 l-2.2 0.1 M55.5 184.0 l-0.1 -2.2 M55.5 184.0 l-2.2 0.1 M53.8 182.4 l-0.1 -2.2 M53.8 182.4 l-2.2 0.1"/>
+<path class="sk ink-draw" d="M64.0 178.5 Q73.2 178.6 76.3 169.9 Q67.0 169.8 64.0 178.5"/><path class="sk-thin" d="M64.0 178.5 L74.4 171.2 M67.7 175.9 l2.7 0.5 M67.7 175.9 l0.5 -2.7 M70.1 174.2 l2.7 0.5 M70.1 174.2 l0.5 -2.7 M72.6 172.5 l2.7 0.5 M72.6 172.5 l0.5 -2.7"/>
+<path class="sk ink-draw" d="M60.0 169.0 Q55.1 159.0 44.1 160.5 Q49.0 170.5 60.0 169.0"/><path class="sk-thin" d="M60.0 169.0 L46.5 161.8 M55.2 166.4 l-1.0 -3.2 M55.2 166.4 l-3.2 1.0 M52.1 164.7 l-1.0 -3.2 M52.1 164.7 l-3.2 1.0 M48.9 163.0 l-1.0 -3.2 M48.9 163.0 l-3.2 1.0"/>
+<path class="sk ink-draw" d="M64.0 159.4 Q71.1 161.3 75.2 155.1 Q68.1 153.3 64.0 159.4"/><path class="sk-thin" d="M64.0 159.4 L73.5 155.8 M67.4 158.1 l2.0 0.9 M67.4 158.1 l0.9 -2.0 M69.6 157.3 l2.0 0.9 M69.6 157.3 l0.9 -2.0 M71.8 156.4 l2.0 0.9 M71.8 156.4 l0.9 -2.0"/>
+<path class="sk ink-draw" d="M60.0 149.9 Q57.6 141.0 48.3 140.5 Q50.8 149.4 60.0 149.9"/><path class="sk-thin" d="M60.0 149.9 L50.1 141.9 M56.5 147.1 l-0.3 -2.7 M56.5 147.1 l-2.7 0.3 M54.2 145.2 l-0.3 -2.7 M54.2 145.2 l-2.7 0.3 M51.8 143.3 l-0.3 -2.7 M51.8 143.3 l-2.7 0.3"/>
+<path class="sk ink-draw" d="M98 202 C94 174.0 103 153.0 99 132"/>
+<path class="sk ink-draw" d="M100.0 184.5 Q107.4 184.3 109.6 177.3 Q102.2 177.4 100.0 184.5"/><path class="sk-thin" d="M100.0 184.5 L108.1 178.4 M102.9 182.3 l2.2 0.3 M102.9 182.3 l0.3 -2.2 M104.8 180.9 l2.2 0.3 M104.8 180.9 l0.3 -2.2 M106.7 179.4 l2.2 0.3 M106.7 179.4 l0.3 -2.2"/>
+<path class="sk ink-draw" d="M96.0 172.6 Q92.2 164.2 83.0 165.1 Q86.8 173.5 96.0 172.6"/><path class="sk-thin" d="M96.0 172.6 L85.0 166.2 M92.1 170.3 l-0.7 -2.7 M92.1 170.3 l-2.7 0.7 M89.5 168.8 l-0.7 -2.7 M89.5 168.8 l-2.7 0.7 M86.9 167.3 l-0.7 -2.7 M86.9 167.3 l-2.7 0.7"/>
+<path class="sk ink-draw" d="M100.0 160.7 Q110.8 163.1 116.6 153.7 Q105.8 151.2 100.0 160.7"/><path class="sk-thin" d="M100.0 160.7 L114.1 154.7 M105.0 158.6 l3.1 1.2 M105.0 158.6 l1.2 -3.1 M108.3 157.2 l3.1 1.2 M108.3 157.2 l1.2 -3.1 M111.6 155.8 l3.1 1.2 M111.6 155.8 l1.2 -3.1"/>
+<path class="sk ink-draw" d="M96.0 148.8 Q94.3 141.6 86.9 140.9 Q88.6 148.1 96.0 148.8"/><path class="sk-thin" d="M96.0 148.8 L88.3 142.1 M93.3 146.4 l-0.2 -2.2 M93.3 146.4 l-2.2 0.2 M91.5 144.9 l-0.2 -2.2 M91.5 144.9 l-2.2 0.2 M89.7 143.3 l-0.2 -2.2 M89.7 143.3 l-2.2 0.2"/>
+<path class="sk ink-draw" d="M100.0 136.9 Q109.2 137.2 112.4 128.5 Q103.2 128.2 100.0 136.9"/><path class="sk-thin" d="M100.0 136.9 L110.6 129.8 M103.7 134.4 l2.7 0.5 M103.7 134.4 l0.5 -2.7 M106.2 132.7 l2.7 0.5 M106.2 132.7 l0.5 -2.7 M108.7 131.0 l2.7 0.5 M108.7 131.0 l0.5 -2.7"/>
+<path class="sk ink-draw" d="M136 202 C132 179.6 141 162.8 137 146"/>
+<path class="sk ink-draw" d="M134.0 188.0 Q131.2 181.2 123.8 181.6 Q126.6 188.5 134.0 188.0"/><path class="sk-thin" d="M134.0 188.0 L125.3 182.6 M130.9 186.1 l-0.5 -2.1 M130.9 186.1 l-2.1 0.5 M128.9 184.8 l-0.5 -2.1 M128.9 184.8 l-2.1 0.5 M126.9 183.5 l-0.5 -2.1 M126.9 183.5 l-2.1 0.5"/>
+<path class="sk ink-draw" d="M138.0 178.5 Q147.1 180.2 151.6 172.1 Q142.5 170.4 138.0 178.5"/><path class="sk-thin" d="M138.0 178.5 L149.6 173.1 M142.1 176.6 l2.6 0.9 M142.1 176.6 l0.9 -2.6 M144.8 175.3 l2.6 0.9 M144.8 175.3 l0.9 -2.6 M147.5 174.0 l2.6 0.9 M147.5 174.0 l0.9 -2.6"/>
+<path class="sk ink-draw" d="M134.0 169.0 Q127.4 160.0 116.9 163.4 Q123.4 172.3 134.0 169.0"/><path class="sk-thin" d="M134.0 169.0 L119.4 164.2 M128.9 167.3 l-1.5 -2.9 M128.9 167.3 l-2.9 1.5 M125.4 166.2 l-1.5 -2.9 M125.4 166.2 l-2.9 1.5 M122.0 165.1 l-1.5 -2.9 M122.0 165.1 l-2.9 1.5"/>
+<path class="sk ink-draw" d="M138.0 159.4 Q145.4 159.4 147.7 152.4 Q140.3 152.4 138.0 159.4"/><path class="sk-thin" d="M138.0 159.4 L146.3 153.4 M140.9 157.3 l2.2 0.3 M140.9 157.3 l0.3 -2.2 M142.9 155.9 l2.2 0.3 M142.9 155.9 l0.3 -2.2 M144.8 154.5 l2.2 0.3 M144.8 154.5 l0.3 -2.2"/>
+<path class="sk ink-draw" d="M134.0 149.9 Q130.1 141.6 120.9 142.6 Q124.8 151.0 134.0 149.9"/><path class="sk-thin" d="M134.0 149.9 L122.8 143.7 M130.1 147.7 l-0.8 -2.7 M130.1 147.7 l-2.7 0.8 M127.4 146.3 l-0.8 -2.7 M127.4 146.3 l-2.7 0.8 M124.8 144.8 l-0.8 -2.7 M124.8 144.8 l-2.7 0.8"/>
+<path class="sk ink-draw" d="M164 202 C160 174.0 169 153.0 165 132"/>
+<path class="sk ink-draw" d="M166.0 184.5 Q173.3 185.6 176.7 179.1 Q169.4 177.9 166.0 184.5"/><path class="sk-thin" d="M166.0 184.5 L175.1 179.9 M169.2 182.9 l2.1 0.7 M169.2 182.9 l0.7 -2.1 M171.3 181.8 l2.1 0.7 M171.3 181.8 l0.7 -2.1 M173.5 180.7 l2.1 0.7 M173.5 180.7 l0.7 -2.1"/>
+<path class="sk ink-draw" d="M162.0 172.6 Q156.8 165.0 147.9 167.5 Q153.1 175.1 162.0 172.6"/><path class="sk-thin" d="M162.0 172.6 L150.0 168.2 M157.8 171.1 l-1.2 -2.5 M157.8 171.1 l-2.5 1.2 M155.0 170.0 l-1.2 -2.5 M155.0 170.0 l-2.5 1.2 M152.1 169.0 l-1.2 -2.5 M152.1 169.0 l-2.5 1.2"/>
+<path class="sk ink-draw" d="M166.0 160.7 Q177.1 160.3 180.2 149.6 Q169.1 150.1 166.0 160.7"/><path class="sk-thin" d="M166.0 160.7 L178.1 151.3 M170.3 157.4 l3.3 0.4 M170.3 157.4 l0.4 -3.3 M173.1 155.2 l3.3 0.4 M173.1 155.2 l0.4 -3.3 M175.9 152.9 l3.3 0.4 M175.9 152.9 l0.4 -3.3"/>
+<path class="sk ink-draw" d="M162.0 148.8 Q159.1 142.0 151.7 142.6 Q154.6 149.4 162.0 148.8"/><path class="sk-thin" d="M162.0 148.8 L153.3 143.5 M158.9 146.9 l-0.5 -2.1 M158.9 146.9 l-2.1 0.5 M156.9 145.7 l-0.5 -2.1 M156.9 145.7 l-2.1 0.5 M154.8 144.5 l-0.5 -2.1 M154.8 144.5 l-2.1 0.5"/>
+<path class="sk ink-draw" d="M166.0 136.9 Q175.0 138.8 179.7 130.8 Q170.7 128.9 166.0 136.9"/><path class="sk-thin" d="M166.0 136.9 L177.6 131.7 M170.1 135.1 l2.6 1.0 M170.1 135.1 l1.0 -2.6 M172.9 133.8 l2.6 1.0 M172.9 133.8 l1.0 -2.6 M175.6 132.6 l2.6 1.0 M175.6 132.6 l1.0 -2.6"/>
+<path class="sk ink-draw" d="M232 156 C228 131.2 237 112.6 233 94"/>
+<path class="sk ink-draw" d="M230.0 140.5 Q227.2 133.7 219.8 134.1 Q222.6 141.0 230.0 140.5"/><path class="sk-thin" d="M230.0 140.5 L221.3 135.1 M226.9 138.6 l-0.5 -2.1 M226.9 138.6 l-2.1 0.5 M224.9 137.3 l-0.5 -2.1 M224.9 137.3 l-2.1 0.5 M222.9 136.0 l-0.5 -2.1 M222.9 136.0 l-2.1 0.5"/>
+<path class="sk ink-draw" d="M234.0 130.0 Q243.1 131.7 247.6 123.6 Q238.5 121.9 234.0 130.0"/><path class="sk-thin" d="M234.0 130.0 L245.6 124.6 M238.1 128.1 l2.6 0.9 M238.1 128.1 l0.9 -2.6 M240.8 126.8 l2.6 0.9 M240.8 126.8 l0.9 -2.6 M243.5 125.5 l2.6 0.9 M243.5 125.5 l0.9 -2.6"/>
+<path class="sk ink-draw" d="M230.0 119.4 Q223.4 110.5 212.9 113.9 Q219.4 122.8 230.0 119.4"/><path class="sk-thin" d="M230.0 119.4 L215.4 114.7 M224.9 117.8 l-1.5 -2.9 M224.9 117.8 l-2.9 1.5 M221.4 116.6 l-1.5 -2.9 M221.4 116.6 l-2.9 1.5 M218.0 115.5 l-1.5 -2.9 M218.0 115.5 l-2.9 1.5"/>
+<path class="sk ink-draw" d="M234.0 108.9 Q241.4 108.8 243.7 101.8 Q236.3 101.9 234.0 108.9"/><path class="sk-thin" d="M234.0 108.9 L242.3 102.9 M236.9 106.8 l2.2 0.3 M236.9 106.8 l0.3 -2.2 M238.9 105.4 l2.2 0.3 M238.9 105.4 l0.3 -2.2 M240.8 103.9 l2.2 0.3 M240.8 103.9 l0.3 -2.2"/>
+<path class="sk ink-draw" d="M230.0 98.3 Q226.1 90.0 216.9 91.1 Q220.8 99.4 230.0 98.3"/><path class="sk-thin" d="M230.0 98.3 L218.8 92.2 M226.1 96.2 l-0.8 -2.7 M226.1 96.2 l-2.7 0.8 M223.4 94.7 l-0.8 -2.7 M223.4 94.7 l-2.7 0.8 M220.8 93.2 l-0.8 -2.7 M220.8 93.2 l-2.7 0.8"/>
+<path class="sk ink-draw" d="M270 156 C266 127.2 275 105.6 271 84"/>
+<path class="sk ink-draw" d="M272.0 138.0 Q279.3 139.1 282.7 132.6 Q275.4 131.4 272.0 138.0"/><path class="sk-thin" d="M272.0 138.0 L281.1 133.4 M275.2 136.4 l2.1 0.7 M275.2 136.4 l0.7 -2.1 M277.3 135.3 l2.1 0.7 M277.3 135.3 l0.7 -2.1 M279.5 134.2 l2.1 0.7 M279.5 134.2 l0.7 -2.1"/>
+<path class="sk ink-draw" d="M268.0 125.8 Q262.8 118.1 253.9 120.6 Q259.1 128.3 268.0 125.8"/><path class="sk-thin" d="M268.0 125.8 L256.0 121.4 M263.8 124.2 l-1.2 -2.5 M263.8 124.2 l-2.5 1.2 M261.0 123.2 l-1.2 -2.5 M261.0 123.2 l-2.5 1.2 M258.1 122.2 l-1.2 -2.5 M258.1 122.2 l-2.5 1.2"/>
+<path class="sk ink-draw" d="M272.0 113.5 Q283.1 113.1 286.2 102.4 Q275.1 102.9 272.0 113.5"/><path class="sk-thin" d="M272.0 113.5 L284.1 104.1 M276.3 110.2 l3.3 0.4 M276.3 110.2 l0.4 -3.3 M279.1 108.0 l3.3 0.4 M279.1 108.0 l0.4 -3.3 M281.9 105.8 l3.3 0.4 M281.9 105.8 l0.4 -3.3"/>
+<path class="sk ink-draw" d="M268.0 101.3 Q265.1 94.5 257.7 95.1 Q260.6 101.9 268.0 101.3"/><path class="sk-thin" d="M268.0 101.3 L259.3 96.0 M264.9 99.4 l-0.5 -2.1 M264.9 99.4 l-2.1 0.5 M262.9 98.2 l-0.5 -2.1 M262.9 98.2 l-2.1 0.5 M260.8 97.0 l-0.5 -2.1 M260.8 97.0 l-2.1 0.5"/>
+<path class="sk ink-draw" d="M272.0 89.0 Q281.0 90.9 285.7 82.9 Q276.7 81.1 272.0 89.0"/><path class="sk-thin" d="M272.0 89.0 L283.6 83.9 M276.1 87.2 l2.6 1.0 M276.1 87.2 l1.0 -2.6 M278.9 86.0 l2.6 1.0 M278.9 86.0 l1.0 -2.6 M281.6 84.8 l2.6 1.0 M281.6 84.8 l1.0 -2.6"/>
+<path class="sk ink-draw" d="M306 156 C302 131.2 311 112.6 307 94"/>
+<path class="sk ink-draw" d="M304.0 140.5 Q300.1 134.2 292.9 136.0 Q296.8 142.3 304.0 140.5"/><path class="sk-thin" d="M304.0 140.5 L294.5 136.7 M300.7 139.2 l-0.9 -2.0 M300.7 139.2 l-2.0 0.9 M298.4 138.3 l-0.9 -2.0 M298.4 138.3 l-2.0 0.9 M296.2 137.4 l-0.9 -2.0 M296.2 137.4 l-2.0 0.9"/>
+<path class="sk ink-draw" d="M308.0 130.0 Q317.2 129.3 319.5 120.3 Q310.3 121.0 308.0 130.0"/><path class="sk-thin" d="M308.0 130.0 L317.8 121.8 M311.4 127.1 l2.7 0.2 M311.4 127.1 l0.2 -2.7 M313.7 125.1 l2.7 0.2 M313.7 125.1 l0.2 -2.7 M316.0 123.2 l2.7 0.2 M316.0 123.2 l0.2 -2.7"/>
+<path class="sk ink-draw" d="M304.0 119.4 Q300.0 109.1 288.9 109.6 Q292.9 120.0 304.0 119.4"/><path class="sk-thin" d="M304.0 119.4 L291.2 111.1 M299.5 116.5 l-0.7 -3.2 M299.5 116.5 l-3.2 0.7 M296.5 114.5 l-0.7 -3.2 M296.5 114.5 l-3.2 0.7 M293.4 112.6 l-0.7 -3.2 M293.4 112.6 l-3.2 0.7"/>
+<path class="sk ink-draw" d="M308.0 108.9 Q315.3 110.1 318.8 103.6 Q311.5 102.4 308.0 108.9"/><path class="sk-thin" d="M308.0 108.9 L317.2 104.4 M311.2 107.3 l2.1 0.7 M311.2 107.3 l0.7 -2.1 M313.4 106.2 l2.1 0.7 M313.4 106.2 l0.7 -2.1 M315.5 105.2 l2.1 0.7 M315.5 105.2 l0.7 -2.1"/>
+<path class="sk ink-draw" d="M304.0 98.3 Q298.7 90.8 289.8 93.5 Q295.2 101.0 304.0 98.3"/><path class="sk-thin" d="M304.0 98.3 L291.9 94.2 M299.7 96.9 l-1.2 -2.5 M299.7 96.9 l-2.5 1.2 M296.9 95.9 l-1.2 -2.5 M296.9 95.9 l-2.5 1.2 M294.1 94.9 l-1.2 -2.5 M294.1 94.9 l-2.5 1.2"/>
+<path class="sk ink-draw" d="M340 156 C336 127.2 345 105.6 341 84"/>
+<path class="sk ink-draw" d="M342.0 138.0 Q349.3 137.2 350.9 130.0 Q343.6 130.8 342.0 138.0"/><path class="sk-thin" d="M342.0 138.0 L349.6 131.2 M344.7 135.6 l2.2 0.1 M344.7 135.6 l0.1 -2.2 M346.5 134.0 l2.2 0.1 M346.5 134.0 l0.1 -2.2 M348.2 132.4 l2.2 0.1 M348.2 132.4 l0.1 -2.2"/>
+<path class="sk ink-draw" d="M338.0 125.8 Q335.0 117.0 325.7 117.2 Q328.8 125.9 338.0 125.8"/><path class="sk-thin" d="M338.0 125.8 L327.6 118.4 M334.3 123.2 l-0.5 -2.7 M334.3 123.2 l-2.7 0.5 M331.9 121.5 l-0.5 -2.7 M331.9 121.5 l-2.7 0.5 M329.4 119.7 l-0.5 -2.7 M329.4 119.7 l-2.7 0.5"/>
+<path class="sk ink-draw" d="M342.0 113.5 Q353.0 115.0 357.9 105.1 Q346.9 103.6 342.0 113.5"/><path class="sk-thin" d="M342.0 113.5 L355.5 106.3 M346.8 111.0 l3.2 1.0 M346.8 111.0 l1.0 -3.2 M349.9 109.3 l3.2 1.0 M349.9 109.3 l1.0 -3.2 M353.1 107.6 l3.2 1.0 M353.1 107.6 l1.0 -3.2"/>
+<path class="sk ink-draw" d="M338.0 101.3 Q333.9 95.1 326.8 97.0 Q330.9 103.2 338.0 101.3"/><path class="sk-thin" d="M338.0 101.3 L328.5 97.6 M334.6 100.0 l-0.9 -2.0 M334.6 100.0 l-2.0 0.9 M332.4 99.1 l-0.9 -2.0 M332.4 99.1 l-2.0 0.9 M330.2 98.3 l-0.9 -2.0 M330.2 98.3 l-2.0 0.9"/>
+<path class="sk ink-draw" d="M342.0 89.0 Q351.2 88.5 353.7 79.6 Q344.4 80.1 342.0 89.0"/><path class="sk-thin" d="M342.0 89.0 L351.9 81.0 M345.5 86.2 l2.7 0.3 M345.5 86.2 l0.3 -2.7 M347.8 84.3 l2.7 0.3 M347.8 84.3 l0.3 -2.7 M350.2 82.4 l2.7 0.3 M350.2 82.4 l0.3 -2.7"/>
+<path class="chalk ink-draw" d="M26 252 V182 H190 M190 182 C200 182 200 140 214 140 H362"/>
+<path class="chalk" d="M62 182 v6 m-2 4 q2 4 4 0 q-2 -6 -2 -4"/>
+<path class="chalk" d="M98 182 v6 m-2 4 q2 4 4 0 q-2 -6 -2 -4"/>
+<path class="chalk" d="M136 182 v6 m-2 4 q2 4 4 0 q-2 -6 -2 -4"/>
+<path class="chalk" d="M164 182 v6 m-2 4 q2 4 4 0 q-2 -6 -2 -4"/>
+<path class="chalk" d="M232 140 v6 m-2 4 q2 4 4 0 q-2 -6 -2 -4"/>
+<path class="chalk" d="M270 140 v6 m-2 4 q2 4 4 0 q-2 -6 -2 -4"/>
+<path class="chalk" d="M306 140 v6 m-2 4 q2 4 4 0 q-2 -6 -2 -4"/>
+<path class="chalk" d="M340 140 v6 m-2 4 q2 4 4 0 q-2 -6 -2 -4"/>
+<path class="sk ink-draw" d="M10 272 V236 Q10 230 16 230 H44 Q50 230 50 236 V272"/><path class="sk-thin" d="M12 248 H48" stroke-dasharray="3 2"/>
+<circle class="sk ink-draw" cx="30" cy="222" r="7"/>
+<path class="sk ink-draw" d="M120 196 V214 M124 196 V214 M120 196 C 120 170 150 170 150 150"/>
+<path class="sk ink-draw" d="M248 262 H318 A9 9 0 0 0 318 244 H248 A9 9 0 0 0 248 262 Z"/>
+<circle class="sk-thin" cx="253" cy="253" r="5"/>
+<circle class="sk-thin" cx="268" cy="253" r="5"/>
+<circle class="sk-thin" cx="283" cy="253" r="5"/>
+<circle class="sk-thin" cx="298" cy="253" r="5"/>
+<circle class="sk-thin" cx="313" cy="253" r="5"/>
+<path class="sk ink-draw" d="M254 244 V230 H312 V244"/><path class="hatch light" d="M254 244 V230 H312 V244 Z"/>
+<path class="sk ink-draw" d="M298 230 V206 M292 206 h14 v8 h-14 z"/>
+<path class="sk-thin" d="M30.0 222.0 L60.0 120.0 H92.0"/><circle class="dot" cx="30.0" cy="222.0" r="1.6"/>
+<text class="note small" x="30.0" y="114.0" text-anchor="start">12 V pump</text>
+<path class="sk-thin" d="M150.0 152.0 L160.0 112.0 H188.0"/><circle class="dot" cx="150.0" cy="152.0" r="1.6"/>
+<text class="note small" x="140.0" y="104.0" text-anchor="start">soil moisture ×4</text>
+<path class="sk-thin" d="M314.0 256.0 L326.0 286.0"/><circle class="dot" cx="314.0" cy="256.0" r="1.6"/>
+<text class="note small" x="330.0" y="290.0" text-anchor="start">vision rover</text>
+<text class="note chalk-text" x="16.0" y="40.0" text-anchor="start">drip line + solenoid valves</text>
+</g></svg></div>
+            <figcaption><span class="plate-num">Tav. IV</span><span>Balcony beds, drip line and rover</span></figcaption>
+            <span class="marginalia" aria-hidden="true">la terra, l'acqua e la macchina</span>
+          </figure>
+          <div class="plate-body" data-reveal>
+            <div class="plate-meta"><span class="eyebrow">Folio 04</span><span class="stamp">Prototyping</span></div>
+            <h3>Automating apartment-scale gardens</h3>
+            <p>Growing food on a balcony is a controls problem in disguise. <strong>Bedew</strong> is my automated nursery: a Raspberry Pi controller manages temperature, humidity and light over MQTT while a mobile robot waters, monitors and moves plants.</p><p>Its sibling is a tank-tread gardener rover on a Jetson Orin Nano that finds plants with YOLO-based vision, reads soil moisture probes, and runs a 12 V pump and solenoid valves for precision watering.</p>
+            <dl class="specs">
+            <dt>Compute</dt><dd>Raspberry Pi 5 and 4, Jetson Orin Nano</dd>
+            <dt>Sensing</dt><dd>Soil moisture, DHT22, VEML7700, camera</dd>
+            <dt>Actuation</dt><dd>12 V pump, solenoid valves, tread drive</dd>
+            <dt>Comms</dt><dd>MQTT, web dashboard</dd>
+            </dl>
+            <div class="links-row"><a class="text-link" href="https://github.com/JakeSimeroth/Auto-Garden" target="_blank" rel="noopener">Bedew on GitHub <span aria-hidden="true">&#8599;</span></a><a class="text-link" href="https://github.com/JakeSimeroth/jetson-robot-project" target="_blank" rel="noopener">Rover on GitHub <span aria-hidden="true">&#8599;</span></a></div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blueprint" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">The method</p>
+          <h2 id="method-title">Design, simulate, <em>integrate</em>. Repeat.</h2>
+          <p>Simulation is only worth something when it predicts what the hardware does. Every project goes around this loop until the two agree.</p>
+        </header>
+        <div class="method">
+          <svg class="method-link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M16.6 50 H83.3"/><path vector-effect="non-scaling-stroke" d="M83.3 100 V108 H16.6 V100"/></svg>
+          <div class="station" data-reveal>
+            <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="10" r="3"/><path d="M30.5 12.5 L16 52 M33.5 12.5 L46 50"/><path class="b" d="M46 50 L47 55"/><path class="b" d="M10 54 Q32 64 54 50" stroke-dasharray="3 3"/><path d="M22 34 H42"/></svg>
+            <span class="num">01</span>
+            <h3>Design</h3>
+            <p>Hand sketches first, then SolidWorks or Fusion 360 with real tolerances. GD&amp;T from day one, because the drawing is the contract with the machinist.</p>
+            <ul><li>Sketching</li><li>SolidWorks</li><li>Fusion 360</li><li>GD&amp;T</li></ul>
+          </div>
+          <div class="station" data-reveal>
+            <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 V20 H24 V36 H56 V52 Z"/><path d="M8 36 L24 20 M8 52 L24 36 L40 52 L56 36 M24 36 V52 M40 36 V52 M8 36 H24 M24 52 L40 36"/><circle class="b" cx="24" cy="36" r="6"/><circle class="b" cx="24" cy="36" r="11" stroke-dasharray="2 3"/></svg>
+            <span class="num">02</span>
+            <h3>Simulate</h3>
+            <p>FEA for stress, buckling and fatigue, thermal models for electronics, kinematics for robots, and Python where no off-the-shelf tool exists, reinforcement learning included.</p>
+            <ul><li>ANSYS FEA</li><li>Thermal</li><li>Kinematics</li><li>Python</li></ul>
+          </div>
+          <div class="station" data-reveal>
+            <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="40" cy="24" r="12"/><circle cx="40" cy="24" r="4"/><path d="M40 8 V12 M40 36 V40 M24 24 H28 M52 24 H56 M28.7 12.7 L31.5 15.5 M48.5 32.5 L51.3 35.3 M28.7 35.3 L31.5 32.5 M48.5 15.5 L51.3 12.7"/><path class="b" d="M8 56 L26 38 M22 34 A7 7 0 1 0 30 42 L26 38 L28 34 Z"/></svg>
+            <span class="num">03</span>
+            <h3>Integrate</h3>
+            <p>CNC machining, DMLS and SLS printing, wiring and assembly, then testing where it matters: at pressure, in the shop, or out on the balcony.</p>
+            <ul><li>CNC</li><li>DMLS / SLS</li><li>Electronics</li><li>Test</li></ul>
+          </div>
+        </div>
+        <p class="loop-note">Whatever breaks goes back to step 01.</p>
+      </div>
+    </section>
+
+    <section class="parchment" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title" class="visually-hidden">About Jake</h2>
+          <p class="dropcap">Based in Seattle, I hold a BS and an MS in Mechanical Engineering from the University of Washington. Since 2021 I've designed subsea electro-mechanical hardware for 6,000 meter service, from titanium pressure vessels and electronics packaging to MIL-STD-810G qualification.</p>
+          <p>I also run an additive manufacturing shop, turning out DMLS metal and SLS polymer parts for hardware that has to survive the ocean.</p>
+          <p>Outside work I build robots for my own shop and garden, because the best way to understand a mechanism is to make one, watch it fail, and fix it.</p>
+        </div>
+        <div data-reveal>
+          <table class="bom">
+            <caption>Bill of materials: J. Simeroth</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>SolidWorks, Fusion 360</td><td>CAD, drawings, GD&amp;T</td></tr>
+              <tr><td>2</td><td>ANSYS</td><td>Structural and thermal FEA</td></tr>
+              <tr><td>3</td><td>Fusion 360 CAM</td><td>Toolpaths and G-code</td></tr>
+              <tr><td>4</td><td>DMLS / SLS</td><td>Metal and polymer additive</td></tr>
+              <tr><td>5</td><td>Titanium pressure vessels</td><td>6,000 m rated design</td></tr>
+              <tr><td>6</td><td>MIL-STD-810G</td><td>Environmental qualification</td></tr>
+              <tr><td>7</td><td>Python</td><td>Simulation, RL, automation</td></tr>
+              <tr><td>8</td><td>Jetson, Raspberry Pi</td><td>Embedded robotics and vision</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="3">Qty 1 &middot; Finish: as machined &middot; Tolerance: &plusmn;0.001 in</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blueprint" id="archive" aria-labelledby="archive-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Archive</p>
+          <h2 id="archive-title">Earlier studies in <em>simulation</em></h2>
+          <p>Where the simulation habit started: machine learning wrapped around physics solvers.</p>
+        </header>
+        <div class="archive-grid">
+          <a class="study" href="project-airfoil.html" data-reveal>
+            <svg viewBox="0 0 120 90" aria-hidden="true"><path class="f" d="M4 30 Q60 18 116 34 M4 62 Q60 72 116 58"/><path d="M14 48 C22 30 60 26 108 46 C70 54 30 58 14 48 Z"/><path class="f" d="M14 48 H108"/><path class="b" d="M58 40 V12 M54 17 L58 12 L62 17"/></svg>
+            <div>
+              <h3>RL airfoil geometry design</h3>
+              <p>A Q-learning agent coupled to XFOIL reshapes a NACA 0012 profile to raise its lift-to-drag ratio.</p>
+              <div class="tags"><span>Python</span><span>Reinforcement learning</span><span>XFOIL</span></div>
+              <span class="go">Read the study &rarr;</span>
+            </div>
+          </a>
+          <a class="study" href="project-ignition.html" data-reveal>
+            <svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="48" rx="52" ry="22"/><ellipse cx="60" cy="46" rx="24" ry="9"/><ellipse class="b" cx="60" cy="47" rx="38" ry="15"/><path class="f" d="M8 48 C8 30 112 30 112 48"/><path d="M96 20 C108 20 110 32 104 40 C100 46 92 44 92 36 C92 28 92 20 96 20 Z"/></svg>
+            <div>
+              <h3>ML for fusion ignition</h3>
+              <p>A two-stage decision tree pipeline trained on 100,000 simulated shots predicts ignition and power output.</p>
+              <div class="tags"><span>Python</span><span>scikit-learn</span><span>Plasma physics</span></div>
+              <span class="go">Read the study &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blueprint deep contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-grid">
+          <aside class="shop-rules" data-reveal aria-label="Shop rules">
+            <h3>Shop rules</h3>
+            <ol>
+              <li>Sketch it before you CAD it.</li>
+              <li>Simulate it before you cut it.</li>
+              <li>Measure twice, cut once, deburr always.</li>
+              <li>Every robot gets an e-stop. No exceptions.</li>
+              <li>If it works on the first try, <s>celebrate</s> check that it's plugged in.</li>
+            </ol>
+          </aside>
+          <div data-reveal>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Let's build something that <em>survives the real world.</em></h2>
+            <p>Open to collaborations in robotics, subsea systems, CNC automation, and anything that has to work outside the simulation.</p>
+            <a class="email" href="mailto:JakeSimeroth@gmail.com">JakeSimeroth@gmail.com</a>
             <div class="socials">
-                <a href="https://www.linkedin.com/in/jake-simeroth/" target="_blank">LinkedIn</a>
-                <a href="https://github.com/JakeSimeroth" target="_blank">GitHub</a>
+              <a class="btn btn-line" href="https://www.linkedin.com/in/jake-simeroth/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn btn-line" href="https://github.com/JakeSimeroth" target="_blank" rel="noopener">GitHub</a>
             </div>
-            
-            <p class="copyright">&copy; 2026 Jake Sim. All rights reserved.</p>
+          </div>
         </div>
-    </footer>
+      <div class="footer-block" role="contentinfo">
+        <div>Drawn<b>J. Simeroth</b></div>
+        <div>Checked<b>J. Simeroth, again</b></div>
+        <div>Scale<b>1 : 1</b></div>
+        <div>Sheet<b>1 of 1</b></div>
+        <div>&copy;<b><span data-year>2026</span> Jake Sim</b></div>
+      </div>
+      </div>
+    </section>
+  </main>
 
-    <script src="script.js"></script>
+  <div class="depth-gauge" aria-hidden="true"><div class="scale"></div><div class="needle"></div><div class="readout">Depth 0000 m</div></div>
+  <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
