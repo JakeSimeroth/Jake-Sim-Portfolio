@@ -312,7 +312,7 @@
 <text class="note" x="134.3" y="231.5" text-anchor="end">trochoidal pass</text>
 <path class="sk-thin" d="M248.8 226.1 L282.8 266.1 H312.8"/><circle class="dot" cx="248.8" cy="226.1" r="1.6"/>
 <text class="note" x="242.8" y="282.1" text-anchor="start">6061-T6 stock</text>
-<text class="note chalk-text" x="18.0" y="30.0" text-anchor="start">Fusion 360 CAM → G-code → X1</text>
+<text class="note chalk-text" x="18.0" y="30.0" text-anchor="start">Fusion 360 CAM → G-code → CNC Mill</text>
 </g></svg></div>
               <figcaption><span class="plate-num">Fig. 3</span><span>A trochoidal pass in a 6061 block</span></figcaption>
               
@@ -320,9 +320,9 @@
             <div class="plate-body" data-reveal>
               <div class="plate-meta"><p class="label">Project 2</p><span class="status">Shop in progress</span></div>
               <h3>CNC toolpaths and machining</h3>
-              <p>I'm building a home machine shop around a ToolDance X1 desktop CNC mill, housed in a removable acoustic, vibration-isolating, weatherproof enclosure on my apartment balcony. Parts start in Fusion 360, where I plan adaptive and trochoidal toolpaths and dial in feeds and speeds for aluminum, plastics, wood and the occasional titanium or steel part, then post G-code to the machine.</p><p>The constraint I design around: a renter with neighbors on every side. No drilling, nothing permanent, and quiet enough for daytime cutting.</p>
+              <p>I'm building a home machine shop around a desktop CNC Mill, housed in a removable acoustic, vibration-isolating, weatherproof enclosure on my apartment balcony. Parts start in Fusion 360, where I plan adaptive and trochoidal toolpaths and dial in feeds and speeds for aluminum, plastics, wood and the occasional titanium or steel part, then post G-code to the machine.</p><p>The constraint I design around: a renter with neighbors on every side. No drilling, nothing permanent, and quiet enough for daytime cutting.</p>
               <dl class="specs">
-              <dt>Machine</dt><dd>ToolDance X1 desktop mill</dd>
+              <dt>Machine</dt><dd>Desktop CNC Mill</dd>
               <dt>CAM</dt><dd>Fusion 360</dd>
               <dt>Materials</dt><dd>Aluminum, plastics, wood, some Ti and steel</dd>
               <dt>Enclosure</dt><dd>Removable, acoustic, weatherproof</dd>
@@ -410,15 +410,15 @@
 <text class="note small" x="138.0" y="266.0" text-anchor="start">Jetson Orin Nano brain</text>
 <path class="sk-thin" d="M298.0 142.0 L314.0 94.0"/><circle class="dot" cx="298.0" cy="142.0" r="1.6"/>
 <text class="note small" x="306.0" y="86.0" text-anchor="start">camera</text>
-<text class="note small" x="348.0" y="42.0" text-anchor="start">X1 + vise</text>
+<text class="note small" x="392.0" y="42.0" text-anchor="end">CNC Mill + vise</text>
 </g></svg></div>
-              <figcaption><span class="plate-num">Fig. 4</span><span>Six-axis arm loading the X1 vise</span></figcaption>
+              <figcaption><span class="plate-num">Fig. 4</span><span>Six-axis arm loading the CNC Mill</span></figcaption>
               
             </figure>
             <div class="plate-body" data-reveal>
               <div class="plate-meta"><p class="label">Project 3</p><span class="status">Building</span></div>
               <h3>A robot arm that runs the CNC</h3>
-              <p>The goal is to queue up jobs and let the shop run itself. A six-axis arm on a Jetson Orin Nano, mounted inside the machine enclosure, picks a roughly 5 lb aluminum block, places it in the vise about 2 ft from its base, clamps it, and pulls the finished part when the job ends.</p><p>A copy of each Fusion 360 job is analyzed on my PC or in the cloud to decide which stock to grab, how to fixture it, and when the part is done. Afterwards the arm runs the next job in the queue or goes to sleep. Its structural parts and gearboxes get machined on the X1 itself, so the shop builds its own robot.</p>
+              <p>The goal is to queue up jobs and let the shop run itself. A six-axis arm on a Jetson Orin Nano, mounted inside the machine enclosure, picks a roughly 5 lb aluminum block, places it in the vise about 2 ft from its base, clamps it, and pulls the finished part when the job ends.</p><p>A copy of each Fusion 360 job is analyzed on my PC or in the cloud to decide which stock to grab, how to fixture it, and when the part is done. Afterwards the arm runs the next job in the queue or goes to sleep. Its structural parts and gearboxes get machined on the CNC Mill itself, so the shop builds its own robot.</p>
               <dl class="specs">
               <dt>Axes</dt><dd>6</dd>
               <dt>Compute</dt><dd>Jetson Orin Nano, Wi-Fi to a cloud planner</dd>

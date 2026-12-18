@@ -23,4 +23,4 @@ assets/img/og-image.jpg  social share preview
 ```
 
 ## Hero animation
-A six-axis arm tends the X1: open door, inspect and clean, load, check the clamped stock, close, cut, open, unload, inspect and clean, close. Joint angles come from a planar inverse-kinematics solve in `makeTending()`.
+A six-axis arm tends the CNC Mill: open door, inspect and clean, load, check the clamped stock, close, cut, open, unload, inspect and clean, close. Joint angles come from a planar inverse-kinematics solve in `makeTending()`.
