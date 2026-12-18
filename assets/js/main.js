@@ -12,13 +12,8 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Year in Roman numerals, as the colophon wants ---------- */
-  function roman(n) {
-    var map = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']], out = '';
-    map.forEach(function (p) { while (n >= p[0]) { out += p[1]; n -= p[0]; } });
-    return out;
-  }
-  $$('[data-roman-year]').forEach(function (el) { el.textContent = roman(new Date().getFullYear()); });
+  /* ---------- Current year in the footer ---------- */
+  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   /* ---------- Mobile nav ---------- */
   var nav = $('.nav'), toggle = $('.nav-toggle'), links = $('#nav-links');
@@ -174,7 +169,7 @@
     var btn = document.querySelector('.anim-toggle');
     var steps = ['Opening the door', 'Examining and cleaning the work area', 'Loading the stock', 'Examining the secured stock', 'Closing up',
                  'Cutting the part', 'Opening the door', 'Unloading the part', 'Examining and cleaning the work area', 'Closing up'];
-    var numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.', 'vii.', 'viii.', 'ix.', 'x.'];
+    var numerals = ['1.', '2.', '3.', '4.', '5.', '6.', '7.', '8.', '9.', '10.'];
 
     function setCut(g, on) {
       g.querySelector('.part-raw').style.display = on ? 'none' : '';

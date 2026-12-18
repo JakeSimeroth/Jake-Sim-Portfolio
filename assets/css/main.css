@@ -146,6 +146,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.
 .drawing .chalk-text { fill: var(--sanguine); }
 .drawing g.rough { filter: url(#rough); }
 .drawing .frame-fill { fill: var(--parch); }
+.drawing .fillp { fill: var(--parch); }   /* solid parts hide the lines behind them */
+.drawing .glass { fill: var(--parch); opacity: .4; }   /* door glass: softens what's behind it */
 .drawing .bay-bg { opacity: .55; }
 .drawing .chip { stroke-width: 1.5; }
 .hero-art .note { font-size: 15px; }
