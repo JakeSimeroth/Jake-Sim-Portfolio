@@ -10,6 +10,9 @@
 @font-face { font-family: "IM Fell English"; src: url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 400 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-wght-italic.woff2") format("woff2-variations"); font-weight: 400 800; font-style: italic; font-display: swap; }
+/* IM Fell's old-style "1" reads like a capital I, so digits in display type come from EB Garamond */
+@font-face { font-family: "Fell Digits"; src: url("../fonts/eb-garamond-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+0030-0039; }
+@font-face { font-family: "Fell Digits"; src: url("../fonts/eb-garamond-latin-wght-italic.woff2") format("woff2-variations"); font-weight: 400 800; font-style: italic; font-display: swap; unicode-range: U+0030-0039; }
 
 /* ---------- Tokens ---------- */
 :root {
@@ -29,7 +32,7 @@
   --ink-3: #85705a;
   --sanguine: #9e3f22;
 
-  --font-display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --font-display: "Fell Digits", "IM Fell English", "Iowan Old Style", Georgia, serif;
   --font-body: "EB Garamond", "Iowan Old Style", Garamond, Georgia, serif;
   --wrap: 1200px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
